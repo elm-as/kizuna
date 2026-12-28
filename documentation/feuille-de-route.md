@@ -1,6 +1,6 @@
 # Feuille de route
 
-Fait = présent sur le serveur, Android et iOS (iOS non compilé, voir ADR 0005).
+Fait = présent sur le serveur, Android et iOS (écrans iOS pas encore relus).
 
 | Phase | Fait | Reste |
 | --- | --- | --- |
