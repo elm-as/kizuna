@@ -1,0 +1,10 @@
+function regard(c){seed=11;c.save();
+ for(let i=0;i<70;i++)brush(c,[[rr(0,390),0],[rr(0,390),rr(4,16)]],rr(1,3),{a:.1,b:.8});
+ [[1,0],[-1,390]].forEach(([s,t],k)=>{const X=p=>p.map(([x,y])=>[t+s*x,y+(k?1:0)]);
+  for(let i=0;i<26;i++){const u=i/25;brush(c,X([[36+u*112,40-u*13+rr(-2,2)],[58+u*108,30-u*13+rr(-3,3)],[78+u*102,31-u*8+rr(-3,3)]]),rr(3.5,6.5),{a:.25,b:.7})}
+  const e=X([[50,92],[70,66],[104,54],[142,62],[166,88],[148,106],[108,114],[72,108]]);closed(c,e,"#fff");clip(c,e,()=>{const x=k?278:112;c.fillStyle=INK;c.beginPath();c.ellipse(x,82,27,33,0,0,7);c.fill();c.save();c.beginPath();c.ellipse(x,84,24,29,0,0,7);c.clip();for(let i=0;i<60;i++){const a=rr(.1,3.04);brush(c,[[x+10*Math.cos(a),84+12*Math.sin(a)],[x+23*Math.cos(a),84+28*Math.sin(a)]],rr(.7,1.9),{color:"#fff",a:.1,b:.5})}c.restore();c.fillStyle=INK;c.beginPath();c.ellipse(x,82,10,14,0,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.ellipse(x-10,68,7,9,-.3,0,7);c.fill();c.beginPath();c.arc(x+11,98,3.4,0,7);c.fill();hatch(c,X([[50,50],[166,50],[166,74],[108,64],[50,86]]),0,2.6,1.1)});
+  brush(c,X([[36,98],[62,64],[104,47],[146,56],[178,90]]),11,{a:.35,b:.3,dry:4});brush(c,X([[44,90],[66,62],[104,50],[140,57]]),6,{a:.4,b:.5});for(let i=0;i<9;i++){const u=i/8,x=40+u*52,y=94-u*36;brush(c,X([[x,y],[x-9-(1-u)*6,y-7],[x-20-(1-u)*8,y-11-u*5]]),rr(3,4.6),{a:.1,b:.9})}
+  brush(c,X([[66,42],[104,33],[146,42],[172,64]]),2.4,{a:.4,b:.6});brush(c,X([[78,113],[108,119],[144,112]]),3,{a:.4,b:.5});for(let i=0;i<6;i++)brush(c,X([[84+i*10,114],[82+i*10,120]]),1.4,{a:.1,b:.8});hatch(c,X([[60,120],[150,120],[140,140],[76,142]]),-.9,4,1.3)});
+ brush(c,[[184,92],[180,122],[190,142]],2.6,{a:.6,b:.4});hatch(c,[[190,60],[206,60],[212,140],[196,146]],.9,4.4,1.4);
+ for(let i=0;i<13;i++){const x=rr(20,370),l=rr(40,100);lock(c,x,-8,1.57+rr(-.3,.3),l,rr(7,15),rr(-.5,.5),{fill:INK,edge:"#fff",ew:2,strand:"#fff",hi:2,hw:.8,root:.9})}
+ const g=[[352,64],[343,82],[342,94],[352,101],[362,94],[361,81]];closed(c,g,"#fff");outline(c,g,2.6);brush(c,[[348,86],[348,94],[352,97]],2,{a:.4,b:.5});c.restore()}

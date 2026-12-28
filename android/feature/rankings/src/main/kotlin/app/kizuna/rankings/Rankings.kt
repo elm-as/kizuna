@@ -98,13 +98,13 @@ private fun Filters(selected: String, options: List<Pair<String, Int>>, onSelect
 @Composable
 private fun Entry(r: LeaderboardRow) {
     val c = Kizuna.colors
-    val ink = if (r.isMe) c.yellow.ink else c.ink
+    val ink = if (r.isMe) c.picked.ink else c.ink
     Row(
-        Modifier.fillMaxWidth().background(if (r.isMe) c.yellow.paper else Color.Transparent).padding(horizontal = 8.dp, vertical = 10.dp).semantics(mergeDescendants = true) {},
+        Modifier.fillMaxWidth().background(if (r.isMe) c.picked.paper else Color.Transparent).padding(horizontal = 8.dp, vertical = 10.dp).semantics(mergeDescendants = true) {},
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         Text("${r.rank}", Modifier.widthIn(min = 36.dp), color = ink, style = if (r.rank <= 3) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleMedium)
-        Avatar(r.avatar, 40.dp)
+        Avatar(r.avatar, if (r.rank <= 3) 56.dp else 44.dp, lit = r.rank == 1)
         Column(Modifier.weight(1f)) {
             Text(r.username, color = ink, style = MaterialTheme.typography.titleMedium)
             Text(listOfNotNull(stringResource(R.string.level_n, r.level), r.country).joinToString(", "), color = if (r.isMe) ink else c.muted, style = MaterialTheme.typography.labelMedium)

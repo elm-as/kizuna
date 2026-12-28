@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<body><script src="base.js"></script><script src="regard.js"></script><script src="perso.js"></script><script src="masques.js"></script><script src="scenes.js"></script>
+<script>
+// page.html?s=defi,duel : dessine les scènes demandées et les écrit en WebP (base64) dans la page.
+for (const nom of new URLSearchParams(location.search).get("s").split(",")) {
+  const [largeur, hauteur, echelle, dessin, options] = SC[nom];
+  const t = document.createElement("textarea");
+  t.id = nom;
+  t.textContent = encrer(largeur, hauteur, echelle, dessin, options).toDataURL("image/webp", 0.82);
+  document.body.append(t);
+}
+</script>

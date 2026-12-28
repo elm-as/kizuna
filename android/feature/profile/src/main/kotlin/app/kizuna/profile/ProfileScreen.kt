@@ -78,13 +78,13 @@ fun ProfileScreen(
         is Load.Ready -> Page(padding = padding) {
             val (me, progress, achievements, people) = d.value
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Avatar(me.avatar, 88.dp)
+                Avatar(me.avatar, 112.dp, lit = true)
                 Column {
                     ScreenTitle(me.username)
                     if (me.bio.isNotEmpty()) Text(me.bio)
                 }
             }
-            state.error?.let { Notice(errorText(it), stock = Kizuna.colors.pink) }
+            state.error?.let { Notice(errorText(it)) }
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
                 Stat(stringResource(R.string.level), "${progress.level}", Modifier.weight(1f))
                 Stat("XP", "${progress.xp}", Modifier.weight(1f))
@@ -102,7 +102,7 @@ fun ProfileScreen(
 @Composable
 private fun VerifyEmail(me: Me, vm: ProfileViewModel) {
     var code by rememberSaveable { mutableStateOf("") }
-    Panel(Modifier.fillMaxWidth(), Kizuna.colors.yellow) {
+    Panel(Modifier.fillMaxWidth(), tone = true) {
         Text(stringResource(R.string.verify_title), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.verify_body, me.email), Modifier.padding(vertical = 8.dp))
         OutlinedTextField(code, { code = it.take(9) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.code)) }, singleLine = true)
@@ -169,7 +169,7 @@ private fun PersonRow(p: Person, vm: ProfileViewModel, onChallenge: (String) -> 
 @Composable
 private fun AchievementRow(a: Achievement) {
     val done = a.unlockedAt != null
-    Panel(Modifier.fillMaxWidth().alpha(if (done) 1f else 0.85f), if (done) Kizuna.colors.yellow else null, padding = PaddingValues(14.dp)) {
+    Panel(Modifier.fillMaxWidth().alpha(if (done) 1f else 0.85f), if (done) Kizuna.colors.win else null, padding = PaddingValues(14.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
             Text(a.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             Text("${a.xp} XP", style = MaterialTheme.typography.labelLarge)
@@ -199,7 +199,7 @@ private fun SettingsSection(me: Me, theme: String, onTheme: (String) -> Unit, vm
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Avatars.forEach { key ->
             val label = stringResource(R.string.avatar_n, key)
-            Avatar(key, 56.dp, Modifier.alpha(if (key == me.avatar) 1f else 0.45f).selectable(key == me.avatar, role = Role.RadioButton) { vm.update(ProfileChange(avatar = key)) }.semantics { contentDescription = label })
+            Avatar(key, 72.dp, Modifier.alpha(if (key == me.avatar) 1f else 0.75f).selectable(key == me.avatar, role = Role.RadioButton) { vm.update(ProfileChange(avatar = key)) }.semantics { contentDescription = label }, lit = key == me.avatar)
         }
     }
     Choice(R.string.theme, theme, listOf("SYSTEM" to R.string.theme_system, "LIGHT" to R.string.theme_light, "DARK" to R.string.theme_dark), onTheme)

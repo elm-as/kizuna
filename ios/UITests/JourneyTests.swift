@@ -35,6 +35,17 @@ final class JourneyTests: XCTestCase {
         field.typeText(text)
     }
 
+    /// iOS propose d'enregistrer le mot de passe quelques secondes après l'inscription. Sa fenêtre couvre l'application.
+    private func closePasswordPrompt(over element: XCUIElement) {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 1...10 where !element.isHittable {
+            let later = ["Not Now", "Plus tard", "Pas maintenant"].flatMap { [app.buttons[$0], system.buttons[$0]] }.first { $0.exists }
+            // La fenêtre appartient parfois à un processus que le test ne voit pas : on touche alors la place du bouton.
+            if let later { later.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.316, dy: 0.626)).tap() }
+            _ = app.staticTexts["___"].waitForExistence(timeout: 1)
+        }
+    }
+
     private var level: XCUIElement { app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Niveau '")).firstMatch }
 
     private var secret: XCUIElement { app.secureTextFields["Mot de passe"] }
@@ -92,7 +103,11 @@ final class JourneyTests: XCTestCase {
         for number in 1...20 {
             expect(skip, "question \(number)")
             if number <= 4 { shot("03-question-\(number)") }
-            if number == 1 { answer() }
+            if number == 1 {
+                _ = app.staticTexts["___"].waitForExistence(timeout: 4)
+                closePasswordPrompt(over: skip)
+                answer()
+            }
             // Une réponse envoyée ferme la question ; sinon on passe.
             if !next.waitForExistence(timeout: number == 1 ? 4 : 0), skip.exists { skip.tap() }
             let closed = NSPredicate { _, _ in next.exists || result.exists }

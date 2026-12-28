@@ -22,7 +22,13 @@ Leçon retenue : le client signale désormais les pannes qu'il rattrape seul (`o
 
 **Non vérifié.**
 
-- iOS compile et ses 14 tests passent sur le simulateur de Codemagic, après une correction (`@Observable` refuse plusieurs variables par déclaration). Aucun écran iOS n'a été regardé, aucune partie n'a été jouée contre le vrai serveur.
+- iOS compile et ses 14 tests passent sur le simulateur de Codemagic, après une correction (`@Observable` refuse plusieurs variables par déclaration). Contre le vrai serveur, l'inscription, l'accueil et l'ouverture du défi du jour ont été vus sur le simulateur. Le reste du parcours n'a pas encore été vu : la fenêtre « Enregistrer le mot de passe » d'iOS couvrait l'application et bloquait le test (corrigé, à relancer).
 - Android a tourné sur un premier téléphone, à travers un tunnel temporaire : inscription, deux quiz rapides et un duel amical gagné, sans erreur du serveur. Les autres modes et modèles de téléphone restent à essayer. `JourneyTest` est compilé, jamais lancé.
 - `Dockerfile`, `docker-compose.yml`, `backup.sh` et la CI n'ont jamais été exécutés : pas de Docker sur la machine, et GitHub Actions est refusé tant que le compte est verrouillé pour facturation.
 - Aucun test de charge.
+
+### Le même soir : nouvelle identité, d'abord sur Android
+
+**Livré.** Tous les écrans Android refaits en planche de manga (ADR 0006), avec 18 dessins, deux onomatopées et cinq icônes tracés par `scripts/dessins.py`. iOS garde l'ancienne apparence en attendant le même travail.
+
+**Relecture des captures.** Corrigés avant livraison : un cartouche posé sur l'œil du renard, un titre qui touchait les bords, une bulle anguleuse, un dessin trop agrandi sur tablette. `scripts/planche.sh` assemble les captures pour les relire d'un coup.

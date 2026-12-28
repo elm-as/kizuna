@@ -1,6 +1,7 @@
 package app.kizuna.quiz
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
@@ -25,15 +27,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kizuna.core.ui.R
@@ -42,6 +49,8 @@ import app.kizuna.domain.Option
 import app.kizuna.domain.Question
 import app.kizuna.domain.QuizRepository
 import app.kizuna.domain.Session
+import app.kizuna.ui.ArtPanel
+import app.kizuna.ui.Bubble
 import app.kizuna.ui.ErrorState
 import app.kizuna.ui.Kizuna
 import app.kizuna.ui.Loading
@@ -52,12 +61,17 @@ import app.kizuna.ui.Panel
 import app.kizuna.ui.PrimaryButton
 import app.kizuna.ui.ScreenTitle
 import app.kizuna.ui.SecondaryButton
+import app.kizuna.ui.Shout
+import app.kizuna.ui.Slant
 import app.kizuna.ui.Stat
 import app.kizuna.ui.Stock
 import app.kizuna.ui.TimerBar
+import app.kizuna.ui.bleed
 import app.kizuna.ui.errorText
 import app.kizuna.ui.rememberCountdown
 import app.kizuna.ui.screenModel
+import app.kizuna.ui.rise
+import app.kizuna.ui.slam
 
 @Composable
 fun QuizScreen(repo: QuizRepository, entry: QuizEntry, padding: PaddingValues, onExit: () -> Unit) {
@@ -83,12 +97,12 @@ fun QuizScreen(repo: QuizRepository, entry: QuizEntry, padding: PaddingValues, o
             val limit = state.session!!.remainingMs?.coerceAtMost(s.question.remainingMs) ?: s.question.remainingMs
             val left = rememberCountdown(s.question.index, limit, vm::timeUp)
             TimerBar(left, s.question.timeLimitMs)
-            state.error?.let { Notice(errorText(it), stock = Kizuna.colors.pink) }
+            state.error?.let { Notice(errorText(it)) }
             QuestionBody(s, vm)
         }
         is QuizStage.Verdict -> Page(padding = padding) {
             Header(state.session!!, s.question)
-            state.error?.let { Notice(errorText(it), stock = Kizuna.colors.pink) }
+            state.error?.let { Notice(errorText(it)) }
             VerdictBody(s, state.reported, vm)
         }
         is QuizStage.Finished -> Results(s.session, padding, vm::replay, onExit)
@@ -98,12 +112,11 @@ fun QuizScreen(repo: QuizRepository, entry: QuizEntry, padding: PaddingValues, o
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Setup(s: QuizStage.Setup, padding: PaddingValues, onStart: (String?) -> Unit) = Page(padding = padding, maxWidth = 800.dp) {
-    val c = Kizuna.colors
     ScreenTitle(stringResource(R.string.choose_category))
     FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(12.dp), maxItemsInEachRow = 2) {
-        Panel(Modifier.weight(1f).heightIn(min = 88.dp), c.yellow, tone = true, onClick = { onStart(null) }) { Text(stringResource(R.string.any_category), style = MaterialTheme.typography.titleLarge) }
-        s.categories.forEachIndexed { i, cat ->
-            Panel(Modifier.weight(1f).heightIn(min = 88.dp), listOf(c.pink, c.sky, c.mint)[i % 3], onClick = { onStart(cat.id) }) { Text(cat.name, style = MaterialTheme.typography.titleLarge) }
+        Panel(Modifier.weight(1f).heightIn(min = 88.dp), tone = true, onClick = { onStart(null) }) { Text(stringResource(R.string.any_category), style = MaterialTheme.typography.titleLarge) }
+        s.categories.forEach { cat ->
+            Panel(Modifier.weight(1f).heightIn(min = 88.dp), onClick = { onStart(cat.id) }) { Text(cat.name, style = MaterialTheme.typography.titleLarge) }
         }
     }
 }
@@ -124,7 +137,11 @@ private fun Header(s: Session, q: Question) {
 @Composable
 private fun QuestionBody(s: QuizStage.Asking, vm: QuizViewModel) {
     val q = s.question
-    Text(q.prompt, Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleLarge)
+    // Le regard qui pose la question ; il s'efface quand la place manque.
+    if (LocalDensity.current.fontScale <= 1.4f && q.interaction in setOf("choice", "boolean")) {
+        ArtPanel(R.drawable.regard, Modifier.fillMaxWidth().height(132.dp), Slant(bottomRight = 14.dp))
+        Bubble(Modifier.fillMaxWidth().rise(34.dp)) { Text(q.prompt, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
+    } else Text(q.prompt, Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleLarge)
     q.hints.forEachIndexed { i, h ->
         Column(Modifier.semantics(mergeDescendants = true) {}) {
             Text(stringResource(R.string.hint_n, i + 1), color = Kizuna.colors.muted, style = MaterialTheme.typography.labelMedium)
@@ -139,7 +156,7 @@ private fun QuestionBody(s: QuizStage.Asking, vm: QuizViewModel) {
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false), keyboardActions = KeyboardActions { if (s.draft.isComplete(q)) vm.submit() },
         )
         else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            q.options.forEach { o -> OptionPanel(o.label, if (s.draft.choice == o.id) Kizuna.colors.sky else null) { vm.choose(o.id) } }
+            q.options.forEach { o -> OptionPanel(o.label, if (s.draft.choice == o.id) Kizuna.colors.picked else null) { vm.choose(o.id) } }
         }
     }
     if (q.interaction in setOf("ordering", "matching", "text")) {
@@ -164,7 +181,7 @@ private fun Ordering(q: Question, draft: Answer, vm: QuizViewModel) = Column(ver
     Text(stringResource(R.string.order_help), color = Kizuna.colors.muted)
     q.options.forEach { o ->
         val at = draft.order.orEmpty().indexOf(o.id)
-        OptionPanel(if (at >= 0) "${at + 1}. ${o.label}" else o.label, if (at >= 0) Kizuna.colors.sky else null, if (at >= 0) stringResource(R.string.position_n, at + 1) else null) { vm.draft { it.toggleOrder(o.id) } }
+        OptionPanel(if (at >= 0) "${at + 1}. ${o.label}" else o.label, if (at >= 0) Kizuna.colors.picked else null, if (at >= 0) stringResource(R.string.position_n, at + 1) else null) { vm.draft { it.toggleOrder(o.id) } }
     }
     TextButton({ vm.draft { Answer() } }, enabled = !draft.order.isNullOrEmpty()) { Text(stringResource(R.string.restart)) }
 }
@@ -173,21 +190,20 @@ private fun Ordering(q: Question, draft: Answer, vm: QuizViewModel) = Column(ver
 private fun Matching(q: Question, draft: Answer, vm: QuizViewModel) {
     val c = Kizuna.colors
     var picked by remember(q.index) { mutableStateOf<String?>(null) }
-    val tints = listOf(c.yellow, c.sky, c.pink, c.mint, c.yellow)
     val pairs = draft.pairs.orEmpty()
     fun label(list: List<Option>, id: String?) = list.find { it.id == id }?.label
     Text(stringResource(R.string.match_help), color = c.muted)
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
             q.left.forEachIndexed { i, o ->
-                // Le numéro double la couleur : l'association reste lisible sans distinguer les teintes.
-                OptionPanel(if (o.id in pairs) "${i + 1}. ${o.label}" else o.label, if (picked == o.id) Stock(c.ink, c.paper) else tints[i].takeIf { o.id in pairs }, label(q.right, pairs[o.id])?.let { stringResource(R.string.paired_with, it) }) { picked = o.id }
+                // Le numéro porte l'association, le gris dit seulement que c'est fait.
+                OptionPanel(if (o.id in pairs) "${i + 1}. ${o.label}" else o.label, if (picked == o.id) c.picked else c.quiet.takeIf { o.id in pairs }, label(q.right, pairs[o.id])?.let { stringResource(R.string.paired_with, it) }) { picked = o.id }
             }
         }
         Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
             q.right.forEach { o ->
                 val owner = q.left.indexOfFirst { pairs[it.id] == o.id }
-                OptionPanel(if (owner >= 0) "${owner + 1}. ${o.label}" else o.label, tints.getOrNull(owner), q.left.getOrNull(owner)?.let { stringResource(R.string.paired_with, it.label) }) {
+                OptionPanel(if (owner >= 0) "${owner + 1}. ${o.label}" else o.label, c.quiet.takeIf { owner >= 0 }, q.left.getOrNull(owner)?.let { stringResource(R.string.paired_with, it.label) }) {
                     picked?.let { l -> vm.draft { it.pair(l, o.id) }; picked = q.left.firstOrNull { it.id != l && it.id !in pairs }?.id }
                 }
             }
@@ -209,10 +225,15 @@ private fun VerdictBody(s: QuizStage.Verdict, reported: Boolean, vm: QuizViewMod
     val haptics = LocalHapticFeedback.current
     LaunchedEffect(s.question.index) { haptics.performHapticFeedback(if (r.correct) HapticFeedbackType.Confirm else HapticFeedbackType.Reject) }
     var asking by remember { mutableStateOf(false) }
-    Panel(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Assertive }, if (r.correct) c.mint else c.pink, tone = true, padding = PaddingValues(20.dp)) {
-        Text(stringResource(if (r.correct) R.string.correct else if (r.timedOut) R.string.time_up else R.string.wrong), style = MaterialTheme.typography.headlineLarge)
-        if (r.correct) Text(stringResource(R.string.points_won, r.points), style = MaterialTheme.typography.titleLarge)
+    // La couleur éclate sur une bonne réponse, et seulement là.
+    ArtPanel(if (r.correct) R.drawable.juste else R.drawable.faux, Modifier.bleed().fillMaxWidth().height(if (r.correct) 350.dp else 260.dp).slam(s.question.index, 1.08f), Slant(bottomRight = 30.dp), if (r.correct) BiasAlignment(0f, 0.1f) else BiasAlignment(0f, -0.1f), frame = false) {
+        Image(painterResource(if (r.correct) R.drawable.son_don else R.drawable.son_gan), null, Modifier.align(Alignment.TopStart).padding(12.dp).height(if (r.correct) 104.dp else 84.dp).slam(s.question.index, 1.9f))
+        if (r.correct) Shout(stringResource(R.string.points_won, r.points), Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 40.dp).slam(s.question.index, 2.2f), MaterialTheme.typography.headlineLarge)
     }
+    Text(
+        stringResource(if (r.correct) R.string.correct else if (r.timedOut) R.string.time_up else R.string.wrong),
+        Modifier.semantics { liveRegion = LiveRegionMode.Assertive; heading() }, style = MaterialTheme.typography.headlineLarge,
+    )
     Text(s.question.prompt, style = MaterialTheme.typography.titleMedium)
     if (s.question.interaction == "choice" || s.question.interaction == "boolean") {
         s.question.options.forEach { o ->
@@ -221,7 +242,7 @@ private fun VerdictBody(s: QuizStage.Verdict, reported: Boolean, vm: QuizViewMod
                 s.given?.choice -> stringResource(R.string.your_answer)
                 else -> null
             }
-            OptionPanel(if (mark == null) o.label else "${o.label}  ·  $mark", if (o.id == r.solution.choice) c.mint else if (o.id == s.given?.choice) c.pink else null, onClick = null)
+            OptionPanel(if (mark == null) o.label else "${o.label}  ·  $mark", if (o.id == r.solution.choice) c.win else if (o.id == s.given?.choice) c.quiet else null, onClick = null)
         }
     } else {
         Text(stringResource(R.string.the_answer, s.question.describe(r.solution)), style = MaterialTheme.typography.titleMedium)
@@ -244,9 +265,10 @@ private fun VerdictBody(s: QuizStage.Verdict, reported: Boolean, vm: QuizViewMod
 private fun Results(s: Session, padding: PaddingValues, onReplay: () -> Unit, onExit: () -> Unit) = Page(padding = padding) {
     val c = Kizuna.colors
     val r = s.result
-    Panel(Modifier.fillMaxWidth(), if (r?.perfect == true) c.yellow else c.sky, tone = true, padding = PaddingValues(24.dp)) {
-        Text(stringResource(if (r?.perfect == true) R.string.perfect else R.string.finished), style = MaterialTheme.typography.headlineLarge)
-        Text("${s.score}", style = MaterialTheme.typography.displayLarge)
+    val won = r?.perfect == true
+    ArtPanel(if (won) R.drawable.victoire else R.drawable.couverture, Modifier.bleed().fillMaxWidth().height(400.dp).slam(from = 1.08f), Slant(bottomRight = 30.dp), BiasAlignment(0f, if (won) 0.3f else -0.1f), frame = false) {
+        Shout(stringResource(if (won) R.string.perfect else R.string.finished), Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 22.dp).slam(from = 1.9f), if (won) MaterialTheme.typography.displayMedium else MaterialTheme.typography.headlineLarge)
+        Shout("${s.score}", Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 40.dp).slam(from = 2.2f), MaterialTheme.typography.displayLarge)
     }
     if (r != null) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
@@ -256,7 +278,7 @@ private fun Results(s: Session, padding: PaddingValues, onReplay: () -> Unit, on
         }
         val p = r.progression
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.xp_gained, p.xpGained), color = c.spot, style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.xp_gained, p.xpGained), style = MaterialTheme.typography.headlineMedium)
             Meter(p.level.into.toFloat() / p.level.needed.coerceAtLeast(1))
             Text(
                 if (p.level.level > p.levelBefore) stringResource(R.string.level_up, p.level.level) else stringResource(R.string.xp_progress, p.level.into, p.level.needed),
@@ -265,7 +287,7 @@ private fun Results(s: Session, padding: PaddingValues, onReplay: () -> Unit, on
             if (r.xpCapped) Text(stringResource(R.string.xp_capped), color = c.muted)
         }
         p.achievements.forEach { a ->
-            Panel(Modifier.fillMaxWidth(), c.yellow) {
+            Panel(Modifier.fillMaxWidth(), c.win) {
                 Text(stringResource(R.string.unlocked), style = MaterialTheme.typography.labelMedium)
                 Text(a.name, style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.xp_gained, a.xp))

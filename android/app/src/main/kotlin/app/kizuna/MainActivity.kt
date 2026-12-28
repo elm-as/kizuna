@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
@@ -44,14 +46,16 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.kizuna.auth.AuthScreen
 import app.kizuna.battles.DuelScreen
+import app.kizuna.core.ui.R as Ui
 import app.kizuna.data.ThemeChoice
 import app.kizuna.home.HomeScreen
 import app.kizuna.profile.ProfileScreen
 import app.kizuna.quiz.QuizEntry
 import app.kizuna.quiz.QuizScreen
 import app.kizuna.rankings.RankingScreen
+import app.kizuna.ui.Ink
+import androidx.compose.ui.graphics.Color as Tint
 import app.kizuna.ui.KizunaTheme
-import app.kizuna.core.ui.R as Ui
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -89,19 +93,25 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private class Tab(val route: Any, val icon: Int, val label: Int)
+internal class Tab(val route: Any, val icon: Int, val label: Int)
 
-private val tabs = listOf(
-    Tab(HomeRoute, R.drawable.ic_home, Ui.string.tab_home),
-    Tab(DuelsRoute(), R.drawable.ic_duels, Ui.string.tab_duels),
-    Tab(RankingRoute, R.drawable.ic_ranking, Ui.string.tab_ranking),
-    Tab(ProfileRoute, R.drawable.ic_profile, Ui.string.tab_profile),
+internal val tabs = listOf(
+    Tab(HomeRoute, Ui.drawable.icone_accueil, Ui.string.tab_home),
+    Tab(DuelsRoute(), Ui.drawable.icone_duels, Ui.string.tab_duels),
+    Tab(RankingRoute, Ui.drawable.icone_classement, Ui.string.tab_ranking),
+    Tab(ProfileRoute, Ui.drawable.icone_profil, Ui.string.tab_profile),
 )
 
 private fun NavHostController.openTab(route: Any) = navigate(route) {
     popUpTo(graph.findStartDestination().id) { saveState = true }
     launchSingleTop = true
     restoreState = true
+}
+
+@Composable
+internal fun Tabs(selected: (Tab) -> Boolean, onOpen: (Tab) -> Unit) = NavigationBar(containerColor = Ink, contentColor = Tint.White) {
+    val colors = NavigationBarItemDefaults.colors(selectedIconColor = Ink, selectedTextColor = Tint.White, indicatorColor = Tint.White, unselectedIconColor = Tint.White, unselectedTextColor = Tint(0xFFC9C8D0))
+    tabs.forEach { t -> NavigationBarItem(selected(t), { onOpen(t) }, { Icon(painterResource(t.icon), null, Modifier.size(26.dp)) }, label = { Text(stringResource(t.label), maxLines = 1) }, colors = colors) }
 }
 
 @Composable
@@ -116,14 +126,12 @@ private fun Main(app: AppContainer, theme: ThemeChoice) {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
-                if (!wide && !inGame) NavigationBar {
-                    tabs.forEach { t -> NavigationBarItem(selected(t), { nav.openTab(t.route) }, { Icon(painterResource(t.icon), null) }, label = { Text(stringResource(t.label), maxLines = 1) }) }
-                }
+                if (!wide && !inGame) Tabs(::selected) { nav.openTab(it.route) }
             },
         ) { padding ->
             Row(Modifier.fillMaxSize()) {
                 if (wide && !inGame) NavigationRail(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start))) {
-                    tabs.forEach { t -> NavigationRailItem(selected(t), { nav.openTab(t.route) }, { Icon(painterResource(t.icon), null) }, label = { Text(stringResource(t.label)) }) }
+                    tabs.forEach { t -> NavigationRailItem(selected(t), { nav.openTab(t.route) }, { Icon(painterResource(t.icon), null, Modifier.size(26.dp)) }, label = { Text(stringResource(t.label)) }) }
                 }
                 Screens(app, nav, theme, padding, Modifier.weight(1f))
             }

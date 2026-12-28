@@ -47,6 +47,7 @@ val sampleHome = Home(
     listOf(
         section("daily", mode("daily", "Défi du jour", "Les mêmes questions pour tout le monde, une seule tentative.", "daily")),
         section("resume", """{"id":"s","mode":"classic","status":"active","total_questions":10,"answered":4,"correct":3,"score":402,"combo":2}"""),
+        section("quick", mode("quick", "Quiz rapide", "5 questions, toutes catégories")),
         section("duel", """{"rating":1184,"games":31,"wins":18,"division":"Argent"}"""),
         section("ranking", """{"items":[{"rank":1,"username":"Awa_reads","avatar":"kitsune","level":14,"score":2140,"is_me":false},{"rank":2,"username":"Moussa225","avatar":"oni","level":9,"score":1820,"is_me":true}],"me":null}"""),
         section("modes", """{"items":[${mode("classic", "Classique", "Dix questions, difficulté progressive.")},${mode("survival", "Survie", "Trois vies, jusqu'où irez-vous ?")},${mode("time_attack", "Contre la montre", "Un maximum de réponses en deux minutes.")},${mode("weekly", "Défi de la semaine", "Vingt questions difficiles.", "weekly", true)}]}"""),

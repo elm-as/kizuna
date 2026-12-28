@@ -2,13 +2,15 @@
 
 Quiz de mangas, manhwas et webtoons : parties solo, duels en temps réel, progression et classements. Deux applications natives indépendantes (SwiftUI et Jetpack Compose) partagent un serveur qui décide seul des scores, de l'XP et des cotes.
 
+![Accueil, question, bonne réponse, face à face et victoire sur Android](documentation/ecrans-android.png)
+
 ## État
 
 | Partie | État | Vérification |
 | --- | --- | --- |
 | Serveur (Go, PostgreSQL, Redis) | Phases 1 à 3, amis et modération | Tests d'intégration contre une vraie base |
 | Android (Kotlin, Compose) | Même périmètre | Voir [le journal](documentation/journal.md) |
-| iOS (Swift, SwiftUI) | Même périmètre, compilé et testé sur simulateur | Exige macOS : `codemagic.yaml` s'en charge. Écrans pas encore relus |
+| iOS (Swift, SwiftUI) | Même périmètre, compilé et testé sur simulateur | Exige macOS : `codemagic.yaml` s'en charge. Inscription et accueil vus sur simulateur ; nouvelle apparence à porter |
 | Administration (web) | Questions, signalements, comptes, réglages, audit | Voir le journal |
 
 Ce qui n'existe pas encore est listé dans [la feuille de route](documentation/feuille-de-route.md).

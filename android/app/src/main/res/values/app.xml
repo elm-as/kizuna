@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Kizuna</string>
-    <color name="paper">#E9ECEE</color>
-    <color name="brand">#FFE27A</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="brand">#FFC914</color>
     <style name="Theme.Kizuna" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/paper</item>
     </style>

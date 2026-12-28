@@ -1,9 +1,8 @@
 package app.kizuna.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,22 +26,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -75,12 +75,13 @@ fun Modifier.screentone(color: Color, step: Dp = 9.dp): Modifier = clipToBounds(
     }
 }
 
-/** Case : filet d'encre, papier uni, trame facultative. */
+/** Case : filet d'encre tracé à la main, papier uni, trame facultative. */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
     stock: Stock? = null,
     tone: Boolean = false,
+    shape: Slant = Slant(),
     onClick: (() -> Unit)? = null,
     padding: PaddingValues = PaddingValues(16.dp),
     content: @Composable ColumnScope.() -> Unit,
@@ -90,9 +91,10 @@ fun Panel(
     val ink = stock?.ink ?: c.ink
     Column(
         modifier
+            .clip(shape)
             .background(paper)
             .then(if (tone) Modifier.screentone(ink.copy(alpha = 0.16f)) else Modifier)
-            .border(2.dp, ink)
+            .inkFrame(c.ink, shape)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(padding),
         verticalArrangement = Arrangement.Center,
@@ -106,18 +108,23 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     val c = Kizuna.colors
     Button(
         onClick, modifier.heightIn(min = 52.dp), enabled = enabled && !busy, shape = MaterialTheme.shapes.small,
-        colors = ButtonDefaults.buttonColors(c.spot, c.onSpot, c.line, c.muted),
+        colors = ButtonDefaults.buttonColors(c.ink, c.paper, c.quiet.paper, c.muted),
     ) {
         if (busy) CircularProgressIndicator(Modifier.size(20.dp), color = c.muted, strokeWidth = 2.dp) else Text(text, textAlign = TextAlign.Center)
     }
 }
 
+/** Bouton posé sur un dessin : noir cerné de blanc, de jour comme de nuit. */
+@Composable
+fun PaperButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick, modifier.heightIn(min = 52.dp).inkFrame(Color.White, width = 3.dp), shape = MaterialTheme.shapes.small, colors = ButtonDefaults.buttonColors(Ink, Color.White)) { Text(text, textAlign = TextAlign.Center) }
+}
+
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     OutlinedButton(
-        onClick, modifier.heightIn(min = 52.dp), enabled = enabled, shape = MaterialTheme.shapes.small,
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = Kizuna.colors.ink, disabledContentColor = Kizuna.colors.muted),
-        border = BorderStroke(2.dp, if (enabled) Kizuna.colors.ink else Kizuna.colors.line),
+        onClick, modifier.heightIn(min = 52.dp).inkFrame(if (enabled) Kizuna.colors.ink else Kizuna.colors.line), enabled = enabled, shape = MaterialTheme.shapes.small,
+        colors = ButtonDefaults.outlinedButtonColors(Kizuna.colors.panel, Kizuna.colors.ink, Kizuna.colors.panel, Kizuna.colors.muted), border = null,
     ) { Text(text, textAlign = TextAlign.Center) }
 }
 
@@ -142,7 +149,7 @@ fun Loading(modifier: Modifier = Modifier) {
     val label = stringResource(R.string.loading)
     Box(modifier.fillMaxSize().semantics { liveRegion = LiveRegionMode.Polite }, Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            CircularProgressIndicator(Modifier.clearAndSetSemantics {}, color = Kizuna.colors.spot)
+            CircularProgressIndicator(Modifier.clearAndSetSemantics {}, color = Kizuna.colors.ink)
             Text(label, color = Kizuna.colors.muted)
         }
     }
@@ -159,10 +166,10 @@ fun ErrorState(error: Throwable, onRetry: () -> Unit, modifier: Modifier = Modif
 }
 
 @Composable
-fun Notice(text: String, modifier: Modifier = Modifier, stock: Stock = Kizuna.colors.yellow) {
+fun Notice(text: String, modifier: Modifier = Modifier, stock: Stock = Kizuna.colors.quiet) {
     Text(
         text,
-        modifier.fillMaxWidth().background(stock.paper).padding(12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        modifier.fillMaxWidth().background(stock.paper).inkFrame(stock.ink).padding(horizontal = 14.dp, vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
         color = stock.ink, style = MaterialTheme.typography.bodyMedium,
     )
 }
@@ -214,50 +221,37 @@ fun TimerBar(left: Long, total: Long, modifier: Modifier = Modifier) {
     val seconds = ((left + 999) / 1000).toInt()
     val description = stringResource(R.string.seconds_left, seconds)
     Row(modifier.clearAndSetSemantics { if (seconds == 10 || seconds == 5) liveRegion = LiveRegionMode.Polite; this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf(description) }, verticalAlignment = Alignment.CenterVertically) {
-        Canvas(Modifier.weight(1f).height(12.dp)) {
-            drawRect(c.panel)
-            drawRect(if (urgent) c.spot else c.ink, size = Size(size.width * (left.toFloat() / total.coerceAtLeast(1)).coerceIn(0f, 1f), size.height))
-            drawRect(c.ink, style = Stroke(2.dp.toPx()))
-        }
+        Canvas(Modifier.weight(1f).height(14.dp).inkFrame(c.ink)) { gauge(left.toFloat() / total.coerceAtLeast(1), if (urgent) c.spot else c.ink) }
         Text("$seconds", Modifier.padding(start = 12.dp).widthIn(min = 28.dp), color = if (urgent) c.spot else c.ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.End)
     }
 }
 
 @Composable
-fun Meter(fraction: Float, modifier: Modifier = Modifier, color: Color = Kizuna.colors.spot) {
+fun Meter(fraction: Float, modifier: Modifier = Modifier, color: Color = Kizuna.colors.ink) {
     val c = Kizuna.colors
-    Canvas(modifier.fillMaxWidth().height(10.dp)) {
-        drawRect(c.panel)
-        drawRect(color, size = Size(size.width * fraction.coerceIn(0f, 1f), size.height))
-        drawRect(c.ink, style = Stroke(1.5.dp.toPx()))
-    }
+    Canvas(modifier.fillMaxWidth().height(12.dp).inkFrame(c.ink)) { gauge(fraction, color) }
+}
+
+/** Remplissage au bout penché, comme un trait de vitesse. */
+private fun DrawScope.gauge(fraction: Float, color: Color) {
+    val end = size.width * fraction.coerceIn(0f, 1f)
+    if (end <= 0f) return
+    val cut = minOf(size.height * 0.7f, end)
+    drawPath(Path().apply { moveTo(0f, 0f); lineTo(end, 0f); lineTo(if (fraction >= 1f) end else end - cut, size.height); lineTo(0f, size.height); close() }, color)
 }
 
 val Avatars = listOf("ronin", "kitsune", "oni", "tengu", "neko", "ryu", "karasu", "tanuki")
 
-/** Masques dessinés en code : aucun fichier image, donc aucun droit d'auteur à gérer. */
-@Composable
-fun Avatar(key: String, size: Dp, modifier: Modifier = Modifier) {
-    val c = Kizuna.colors
-    val i = Avatars.indexOf(key).coerceAtLeast(0)
-    val stock = listOf(c.sky, c.yellow, c.pink, c.mint)[i % 4]
-    Canvas(modifier.size(size).background(stock.paper).border(2.dp, stock.ink).clipToBounds()) { mask(i, stock.ink, c.spot, stock.paper) }
-}
+private val masks = listOf(R.drawable.masque_ronin, R.drawable.masque_kitsune, R.drawable.masque_oni, R.drawable.masque_tengu, R.drawable.masque_neko, R.drawable.masque_ryu, R.drawable.masque_karasu, R.drawable.masque_tanuki)
 
-private fun DrawScope.mask(i: Int, ink: Color, spot: Color, paper: Color) {
-    val u = size.minDimension / 24f
-    fun poly(color: Color, vararg p: Float) = drawPath(Path().apply { moveTo(p[0] * u, p[1] * u); for (k in 2 until p.size step 2) lineTo(p[k] * u, p[k + 1] * u); close() }, color)
-    val eyes = { y: Float -> poly(paper, 7f, y, 11f, y + 1.6f, 7.6f, y + 2.6f); poly(paper, 17f, y, 13f, y + 1.6f, 16.4f, y + 2.6f) }
-    when (i) {
-        0 -> { poly(ink, 1f, 11f, 12f, 3f, 23f, 11f); poly(ink, 6f, 12f, 18f, 12f, 16f, 21f, 12f, 23f, 8f, 21f); eyes(13.5f) } // chapeau de paille
-        1 -> { poly(ink, 3f, 2f, 9f, 8f, 15f, 8f, 21f, 2f, 20f, 14f, 12f, 23f, 4f, 14f); eyes(11f); poly(spot, 11f, 20f, 13f, 20f, 12f, 22f) } // renard
-        2 -> { poly(ink, 5f, 8f, 4f, 1f, 9f, 6f, 15f, 6f, 20f, 1f, 19f, 8f, 20f, 17f, 15f, 22f, 9f, 22f, 4f, 17f); eyes(10f); poly(paper, 8f, 17f, 10f, 17f, 9f, 21f); poly(paper, 14f, 17f, 16f, 17f, 15f, 21f) } // démon
-        3 -> { poly(ink, 5f, 4f, 19f, 4f, 20f, 15f, 12f, 23f, 4f, 15f); eyes(9f); poly(spot, 11f, 11f, 13f, 11f, 14f, 21f, 10f, 21f) } // long nez
-        4 -> { poly(ink, 4f, 3f, 9f, 7f, 15f, 7f, 20f, 3f, 21f, 15f, 16f, 21f, 8f, 21f, 3f, 15f); eyes(11.5f); poly(spot, 11f, 16f, 13f, 16f, 12f, 17.5f) } // chat
-        5 -> { poly(ink, 8f, 7f, 3f, 1f, 10f, 4f, 14f, 4f, 21f, 1f, 16f, 7f, 20f, 12f, 15f, 22f, 9f, 22f, 4f, 12f); eyes(10f); poly(spot, 10f, 19f, 14f, 19f, 12f, 20.5f) } // dragon
-        6 -> { poly(ink, 4f, 9f, 8f, 3f, 16f, 3f, 20f, 9f, 17f, 15f, 12f, 23f, 7f, 15f); eyes(8f); poly(spot, 9.5f, 14f, 14.5f, 14f, 12f, 22f) } // corbeau
-        else -> { poly(ink, 4f, 4f, 8f, 5f, 16f, 5f, 20f, 4f, 21f, 14f, 15f, 21f, 9f, 21f, 3f, 14f); poly(spot, 5f, 10f, 11f, 10f, 9f, 15f); poly(spot, 19f, 10f, 13f, 10f, 15f, 15f); eyes(11f) } // tanuki
-    }
+/** Masques originaux, dessinés par scripts/dessins : aucun droit d'auteur à gérer. [lit] met en couleur : soi-même, ou un vainqueur. */
+@Composable
+fun Avatar(key: String, size: Dp, modifier: Modifier = Modifier, lit: Boolean = false) {
+    val c = Kizuna.colors
+    Image(
+        painterResource(masks[Avatars.indexOf(key).coerceAtLeast(0)]), null,
+        modifier.size(size).background(if (lit) c.win.paper else Color(0xFFDDDCE2)).inkFrame(c.ink, width = 2.dp).clipToBounds(), contentScale = ContentScale.Crop,
+    )
 }
 
 @Composable

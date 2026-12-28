@@ -31,4 +31,4 @@ Chacun peut exporter ses données (`GET /users/me/export`) et supprimer son comp
 
 ## Droits d'auteur
 
-Aucune planche, couverture ou logo n'est inclus. Les questions sont rédigées pour Kizuna et portent sur des faits ; les avatars sont dessinés en code ; la police Dela Gothic One est sous licence OFL (voir `licenses/`). Le format de question avec image existe, mais toute image devra avoir une autorisation et un crédit.
+Aucune planche, couverture ou logo n'est inclus. Les questions sont rédigées pour Kizuna et portent sur des faits ; les dessins et les avatars sont originaux, tracés par notre propre code (`scripts/dessins/`) ; la police Dela Gothic One est sous licence OFL (voir `licenses/`). Le format de question avec image existe, mais toute image devra avoir une autorisation et un crédit.

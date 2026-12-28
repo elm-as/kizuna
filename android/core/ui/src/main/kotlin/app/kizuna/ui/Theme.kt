@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Les magazines de prépublication japonais sont imprimés à l'encre unie sur des papiers teintés
- * bon marché : rose, vert d'eau, bleu, jaune. Kizuna reprend ce principe : une encre indigo,
- * et une feuille de couleur par activité. La nuit, l'encre devient le fond et le papier la lumière.
+ * Une planche de manga : encre noire, papier blanc, gris de trame. La couleur est une récompense,
+ * elle n'apparaît que sur une bonne réponse, une victoire ou un succès débloqué.
+ * La nuit, la page devient noire et les dessins gardent leur papier.
  */
 @Immutable
 data class Stock(val paper: Color, val ink: Color)
@@ -39,29 +39,30 @@ data class KizunaColors(
     val panel: Color,
     val muted: Color,
     val line: Color,
+    /** Rouge corail : temps presque écoulé, points gagnés. */
     val spot: Color,
-    val onSpot: Color,
-    val right: Color,
     val wrong: Color,
-    val pink: Stock,
-    val mint: Stock,
-    val sky: Stock,
-    val yellow: Stock,
+    /** Gris de trame, pour les messages et les choix appariés. */
+    val quiet: Stock,
+    /** Négatif : l'élément choisi. */
+    val picked: Stock,
+    /** Jaune soleil : ce qui est juste ou gagné. */
+    val win: Stock,
     val dark: Boolean,
 )
 
-private val Indigo = Color(0xFF1B1F4B)
+val Ink = Color(0xFF0B0A0D)
+private val Sun = Stock(Color(0xFFFFC914), Ink)
 private val Light = KizunaColors(
-    ink = Indigo, paper = Color(0xFFE9ECEE), panel = Color(0xFFFAFBFB), muted = Color(0xFF555B80), line = Color(0xFFC3C9D6),
-    spot = Color(0xFFD1123F), onSpot = Color.White, right = Color(0xFF0D6B4F), wrong = Color(0xFFB5102F),
-    pink = Stock(Color(0xFFFFC9D2), Indigo), mint = Stock(Color(0xFFBFE6CF), Indigo),
-    sky = Stock(Color(0xFFBFD9F5), Indigo), yellow = Stock(Color(0xFFFFE27A), Indigo), dark = false,
+    ink = Ink, paper = Color.White, panel = Color.White, muted = Color(0xFF5B5A63), line = Color(0xFFC6C5CC),
+    spot = Color(0xFFCF1238), wrong = Color(0xFFB5102F),
+    quiet = Stock(Color(0xFFE7E6EA), Ink), picked = Stock(Ink, Color.White), win = Sun, dark = false,
 )
+private val Snow = Color(0xFFF5F4F7)
 private val Dark = KizunaColors(
-    ink = Color(0xFFE8EBF7), paper = Color(0xFF0F1130), panel = Color(0xFF181B42), muted = Color(0xFFA4AAD0), line = Color(0xFF343A70),
-    spot = Color(0xFFFF6F8B), onSpot = Color(0xFF2B0510), right = Color(0xFF7FD9B4), wrong = Color(0xFFFF8E9E),
-    pink = Stock(Color(0xFF4A1E3A), Color(0xFFFFC9D2)), mint = Stock(Color(0xFF16404A), Color(0xFFBFE6CF)),
-    sky = Stock(Color(0xFF1F3A70), Color(0xFFBFD9F5)), yellow = Stock(Color(0xFF4A3F1E), Color(0xFFFFE27A)), dark = true,
+    ink = Snow, paper = Ink, panel = Color(0xFF17161B), muted = Color(0xFFADABB6), line = Color(0xFF46444F),
+    spot = Color(0xFFFF7088), wrong = Color(0xFFFF8E9E),
+    quiet = Stock(Color(0xFF2B2932), Snow), picked = Stock(Snow, Ink), win = Sun, dark = true,
 )
 
 private val LocalColors = staticCompositionLocalOf { Light }
@@ -71,7 +72,7 @@ object Kizuna {
     val colors: KizunaColors @Composable @ReadOnlyComposable get() = LocalColors.current
 }
 
-private val Display = FontFamily(Font(R.font.dela_gothic_one, FontWeight.Black))
+val Display = FontFamily(Font(R.font.dela_gothic_one, FontWeight.Black))
 private fun display(size: Int, line: Int) = TextStyle(fontFamily = Display, fontWeight = FontWeight.Black, fontSize = size.sp, lineHeight = line.sp)
 
 private val Type = Typography(
@@ -79,6 +80,7 @@ private val Type = Typography(
     displayMedium = display(40, 46),
     headlineLarge = display(28, 34),
     headlineMedium = display(22, 28),
+    headlineSmall = display(17, 22),
     titleLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 27.sp),
     titleMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp, lineHeight = 22.sp),
     bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
@@ -94,11 +96,11 @@ fun KizunaTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -
     val reduced = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     val base = if (dark) darkColorScheme() else lightColorScheme()
     val scheme = base.copy(
-        primary = c.ink, onPrimary = c.paper, secondary = c.spot, onSecondary = c.onSpot, tertiary = c.sky.paper, onTertiary = c.sky.ink,
-        primaryContainer = c.yellow.paper, onPrimaryContainer = c.yellow.ink, secondaryContainer = c.yellow.paper, onSecondaryContainer = c.yellow.ink,
+        primary = c.ink, onPrimary = c.paper, secondary = c.ink, onSecondary = c.paper, tertiary = c.spot, onTertiary = c.paper,
+        primaryContainer = c.ink, onPrimaryContainer = c.paper, secondaryContainer = c.ink, onSecondaryContainer = c.paper,
         background = c.paper, onBackground = c.ink, surface = c.paper, onSurface = c.ink, surfaceVariant = c.panel, onSurfaceVariant = c.muted,
         surfaceContainer = c.panel, surfaceContainerHigh = c.panel, surfaceContainerHighest = c.panel, surfaceContainerLow = c.panel,
-        outline = c.ink, outlineVariant = c.line, error = c.wrong, onError = if (dark) c.paper else Color.White,
+        outline = c.ink, outlineVariant = c.line, error = c.wrong, onError = c.paper,
     )
     CompositionLocalProvider(LocalColors provides c, LocalReducedMotion provides reduced) {
         // Une case de manga a des angles vifs : l'arrondi reste à peine perceptible.

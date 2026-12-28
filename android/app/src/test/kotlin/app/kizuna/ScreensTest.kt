@@ -3,6 +3,7 @@ package app.kizuna
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ViewRootForTest
@@ -111,6 +112,7 @@ class ScreensTest {
         show { Quiz() }
         settle(15_000)
         rule.onNodeWithText("Mauvaise réponse").assertExists()
+        shot("quiz-wrong")
     }
 
     @Test fun quizMatching() {
@@ -136,9 +138,29 @@ class ScreensTest {
     }
 
     @Test fun duelResult() {
-        show { DuelScreen(FakeDuels(duel("FINISHED", result = DuelResult("win", "completed", 1184, 18, 60))), PaddingValues()) }
+        show { DuelScreen(FakeDuels(duel("FINISHED", result = DuelResult("win", "completed", 1184, 18, 60)).let { it.copy(me = it.me?.copy(score = 754, correct = 6), opponent = it.opponent?.copy(score = 508, correct = 4)) }), PaddingValues()) }
         rule.onNodeWithText("Victoire").assertIsDisplayed()
         shot("duel-result")
+    }
+
+    @Test fun duelReady() {
+        show { DuelScreen(FakeDuels(duel("READY")), PaddingValues()) }
+        rule.onNodeWithText("Préparez-vous").assertExists()
+        shot("duel-ready")
+    }
+
+    @Test fun duelLost() {
+        show(dark = true) { DuelScreen(FakeDuels(duel("FINISHED", result = DuelResult("loss", "completed", 1184, -16, 20))), PaddingValues()) }
+        rule.onNodeWithText("Défaite").assertIsDisplayed()
+        shot("duel-lost-dark")
+    }
+
+    @Test fun tabBar() {
+        var opened = 0
+        show { Scaffold(bottomBar = { Tabs({ it === tabs[0] }) { opened = it.label } }) { HomeScreen(FakeQuiz(), it, {}, {}, {}, {}) } }
+        shot("home-tabs")
+        tap("Duels")
+        assertEquals(tabs[1].label, opened)
     }
 
     @Test fun ranking() {

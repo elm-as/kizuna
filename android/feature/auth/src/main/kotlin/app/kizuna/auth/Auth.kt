@@ -2,14 +2,14 @@ package app.kizuna.auth
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -20,11 +20,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -37,14 +38,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kizuna.core.ui.R
 import app.kizuna.domain.ApiException
 import app.kizuna.domain.AuthRepository
+import app.kizuna.ui.ArtPanel
+import app.kizuna.ui.Caption
 import app.kizuna.ui.Kizuna
 import app.kizuna.ui.Notice
 import app.kizuna.ui.Page
 import app.kizuna.ui.PrimaryButton
+import app.kizuna.ui.Shout
+import app.kizuna.ui.Slant
 import app.kizuna.ui.attempt
+import app.kizuna.ui.bleed
 import app.kizuna.ui.errorText
 import app.kizuna.ui.screenModel
-import app.kizuna.ui.screentone
+import app.kizuna.ui.slam
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -93,15 +99,14 @@ fun AuthScreen(repo: AuthRepository) {
     val invalid = (state.error as? ApiException)?.fields.orEmpty()
 
     Page(Modifier.background(c.paper).imePadding(), WindowInsets.safeDrawing.asPaddingValues(), maxWidth = 460.dp) {
-        Box(Modifier.fillMaxWidth().background(c.yellow.paper).screentone(c.yellow.ink.copy(alpha = 0.18f)).padding(20.dp)) {
-            Column {
-                Text("絆", Modifier.clearAndSetSemantics {}, color = c.yellow.ink, style = MaterialTheme.typography.displayLarge)
-                Text("Kizuna", color = c.yellow.ink, style = MaterialTheme.typography.displayMedium)
-                Text(stringResource(R.string.tagline), color = c.yellow.ink, style = MaterialTheme.typography.bodyLarge)
+        ArtPanel(R.drawable.couverture, Modifier.bleed().fillMaxWidth().heightIn(min = 400.dp), Slant(bottomRight = 30.dp), BiasAlignment(0f, -0.15f), frame = false) {
+            Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, top = 268.dp, end = 60.dp, bottom = 22.dp)) {
+                Shout("Kizuna", Modifier.slam(from = 1.6f), MaterialTheme.typography.displayLarge)
+                Caption(stringResource(R.string.tagline), Modifier.padding(start = 6.dp), MaterialTheme.typography.bodyLarge)
             }
         }
-        state.notice?.let { Notice(stringResource(it), stock = c.mint) }
-        state.error?.let { Notice(errorText(it), stock = c.pink) }
+        state.notice?.let { Notice(stringResource(it)) }
+        state.error?.let { Notice(errorText(it)) }
 
         Field(email, { email = it }, R.string.email, ContentType.EmailAddress, KeyboardType.Email, error = "email" in invalid)
         if (state.step == AuthStep.RESET) Field(code, { code = it }, R.string.code, ContentType.SmsOtpCode, KeyboardType.Text)
