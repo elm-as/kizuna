@@ -23,6 +23,6 @@ Leçon retenue : le client signale désormais les pannes qu'il rattrape seul (`o
 **Non vérifié.**
 
 - iOS compile et ses 14 tests passent sur le simulateur de Codemagic, après une correction (`@Observable` refuse plusieurs variables par déclaration). Aucun écran iOS n'a été regardé, aucune partie n'a été jouée contre le vrai serveur.
-- Android n'a pas tourné sur un appareil ou un émulateur : l'image système installée est incomplète. Les écrans sont testés et rendus sur la JVM avec Robolectric. `JourneyTest` est compilé, jamais lancé.
+- Android a tourné sur un premier téléphone, à travers un tunnel temporaire : inscription, deux quiz rapides et un duel amical gagné, sans erreur du serveur. Les autres modes et modèles de téléphone restent à essayer. `JourneyTest` est compilé, jamais lancé.
 - `Dockerfile`, `docker-compose.yml`, `backup.sh` et la CI n'ont jamais été exécutés : pas de Docker sur la machine, et GitHub Actions est refusé tant que le compte est verrouillé pour facturation.
 - Aucun test de charge.

@@ -18,12 +18,30 @@ cd ios
 rm -rf shots && mkdir shots
 xcodegen generate
 device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if d['name'].startswith('iPhone')))")
+# macOS n'a pas de commande timeout : perl arrête la commande au bout de N secondes (code 142).
+limit() { perl -e 'alarm shift; exec @ARGV or die "$!\n"' "$@"; }
+echo "Simulateur : $(xcrun simctl list devices | grep "$device" | head -1)"
+limit 300 xcrun simctl bootstatus "$device" -b | tail -2 || echo "Le simulateur n'a pas fini de démarrer."
+echo "Simulateur prêt après ${SECONDS}s"
+
 # Signature locale (« - ») : sans elle, le trousseau refuse d'enregistrer la session.
+options=(-project Kizuna.xcodeproj -scheme Journey -destination "id=$device" CODE_SIGN_IDENTITY=-)
 code=0
-TEST_RUNNER_KIZUNA_SHOTS="$ROOT/ios/shots" xcodebuild test -project Kizuna.xcodeproj -scheme Journey \
-  -destination "id=$device" CODE_SIGN_IDENTITY=- > journey.log 2>&1 || code=$?
-echo "===== Bilan du parcours (code $code) ====="
-grep -E "error:|Introuvable|Test Case .* (passed|failed)|non écrite|\*\* " journey.log | sort -u | cut -c1-400 | head -60 || true
-if [ "$code" != 0 ]; then echo "--- serveur"; tail -15 "$ROOT/.local/api.log"; fi
+limit 600 xcodebuild build-for-testing "${options[@]}" > journey-build.log 2>&1 || code=$?
+echo "===== Compilation du parcours (code $code, ${SECONDS}s) ====="
+if [ "$code" != 0 ]; then
+  grep -E "error:" journey-build.log | sort -u | head -40 || true
+  tail -25 journey-build.log | cut -c1-300
+  exit "$code"
+fi
+TEST_RUNNER_KIZUNA_SHOTS="$ROOT/ios/shots" limit 480 xcodebuild test-without-building "${options[@]}" \
+  -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 > journey.log 2>&1 || code=$?
+echo "===== Bilan du parcours (code $code, ${SECONDS}s) ====="
+grep -E "error:|Introuvable|Test Case .* (passed|failed)|non écrite|\*\* " journey.log | sort -u | cut -c1-400 | head -40 || true
+if [ "$code" != 0 ]; then
+  echo "--- fin du journal"; tail -45 journey.log | cut -c1-300
+  echo "--- serveur"; tail -10 "$ROOT/.local/api.log" | cut -c1-250
+  xcrun simctl io "$device" screenshot shots/simulateur-a-la-fin.png >/dev/null 2>&1 || true
+fi
 ls shots
 exit "$code"

@@ -45,5 +45,6 @@ workflows:
           ./scripts/test-ios.sh
     artifacts:
       - ios/shots/*.png
+      - ios/journey*.log
       - xcodebuild.log
       - ios/xcodebuild.log
