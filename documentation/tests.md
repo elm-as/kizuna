@@ -9,7 +9,7 @@
 | Écrans Android | `./gradlew :app:testDebugUnitTest` | Comportement des écrans sans appareil ; images dans `app/build/screens` |
 | Administration | `node scripts/test-admin.mjs` (API locale et compte de test) | Toutes les sections, cycle complet d'une question, aucune erreur de console |
 | Android sur appareil | `./gradlew :app:connectedDebugAndroidTest` (API locale lancée) | Inscription puis première partie |
-| iOS | `xcodebuild test -scheme Kizuna …` sur macOS, ou la CI | Mêmes règles que côté Android |
+| iOS | `xcodebuild test -scheme Kizuna …` sur macOS, ou Codemagic (`codemagic.yaml`) | Mêmes règles que côté Android |
 | Contrat | Inclus dans l'intégration du serveur | OpenAPI décrit exactement les routes existantes |
 
 `LiveApiTest` se déclare ignoré sans `KIZUNA_TEST_API` : lire « ignoré » comme « non vérifié ». Il a déjà trouvé des défauts que les simulations ne voyaient pas.

@@ -8,7 +8,7 @@ Quiz de mangas, manhwas et webtoons : parties solo, duels en temps réel, progre
 | --- | --- | --- |
 | Serveur (Go, PostgreSQL, Redis) | Phases 1 à 3, amis et modération | Tests d'intégration contre une vraie base |
 | Android (Kotlin, Compose) | Même périmètre | Voir [le journal](documentation/journal.md) |
-| iOS (Swift, SwiftUI) | Même périmètre, **jamais compilé** | Exige macOS : le travail `ios` de la CI est prévu pour ça |
+| iOS (Swift, SwiftUI) | Même périmètre, **jamais compilé** | Exige macOS : `codemagic.yaml` et le travail `ios` de la CI sont prévus pour ça |
 | Administration (web) | Questions, signalements, comptes, réglages, audit | Voir le journal |
 
 Ce qui n'existe pas encore est listé dans [la feuille de route](documentation/feuille-de-route.md).
