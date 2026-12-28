@@ -1,0 +1,59 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_USER: kizuna, POSTGRES_DB: kizuna, POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U kizuna" --health-interval 3s --health-retries 20
+      redis: { image: "redis:8-alpine", ports: ["6379:6379"] }
+    env:
+      TEST_DATABASE_URL: postgres://kizuna@127.0.0.1:5432/kizuna
+      TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: backend/go.mod, cache-dependency-path: backend/go.sum }
+      - run: test -z "$(gofmt -l .)" && go vet ./...
+        working-directory: backend
+      - run: go test $(go list ./... | grep -v apitest)
+        working-directory: backend
+      - run: ./scripts/test-backend.sh
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        working-directory: backend
+      - run: docker build -f backend/Dockerfile .
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python3 scripts/strings.py && git diff --exit-code -- android ios
+      - run: ./gradlew --continue test lintDebug assembleDebug assembleRelease
+        working-directory: android
+
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: ios
+      - name: Tests sur simulateur
+        working-directory: ios
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if d['name'].startswith('iPhone')))")
+          xcodebuild test -project Kizuna.xcodeproj -scheme Kizuna -destination "id=$device" CODE_SIGNING_ALLOWED=NO

@@ -1,0 +1,8 @@
+{$KIZUNA_DOMAIN} {
+	encode zstd gzip
+	# X-Forwarded-For est réécrit par Caddy : un client ne peut pas falsifier son adresse.
+	reverse_proxy api:8080 {
+		health_uri /readyz
+		health_interval 10s
+	}
+}

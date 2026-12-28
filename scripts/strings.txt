@@ -1,0 +1,187 @@
+# clé|français|anglais. Source unique des textes des deux applications : relancer scripts/strings.py après modification.
+loading|Chargement|Loading
+retry|Réessayer|Try again
+cancel|Annuler|Cancel
+close|Fermer|Close
+offline|Hors connexion. Ces informations datent de votre dernière visite.|You are offline. This is from your last visit.
+seconds_left|%1$d secondes restantes|%1$d seconds left
+err_network|Impossible de joindre Kizuna. Vérifiez votre connexion, puis réessayez.|Kizuna can't be reached. Check your connection, then try again.
+err_server|Kizuna a rencontré un problème. Réessayez dans un instant.|Something went wrong on our side. Try again in a moment.
+err_credentials|Adresse ou mot de passe incorrect.|Wrong email or password.
+err_email_taken|Un compte utilise déjà cette adresse.|An account already uses this email.
+err_username_taken|Ce pseudo est pris, ou ressemble trop à un autre.|This username is taken, or too close to another one.
+err_code|Ce code est faux ou périmé.|This code is wrong or has expired.
+err_invite|Aucun duel n'attend avec ce code.|No duel is waiting with this code.
+err_rate|Trop d'essais. Patientez un peu avant de recommencer.|Too many attempts. Wait a little before trying again.
+err_suspended|Ce compte est suspendu.|This account is suspended.
+err_verify|Confirmez votre adresse dans les réglages pour jouer en classé.|Confirm your email in settings to play ranked duels.
+err_in_duel|Un duel est déjà en cours.|A duel is already in progress.
+err_duel_gone|Ce duel n'est plus disponible.|This duel is no longer available.
+err_own_duel|C'est votre propre code. Envoyez-le à un ami.|This is your own code. Send it to a friend.
+err_played|Vous avez déjà joué ce défi. Revenez pour le prochain.|You already played this challenge. Come back for the next one.
+err_questions|Pas encore assez de questions dans cette catégorie.|Not enough questions in this category yet.
+err_password|Mot de passe incorrect.|Wrong password.
+err_not_found|Introuvable.|Not found.
+err_validation|Certaines informations ne conviennent pas.|Some of the details aren't valid.
+tab_home|Accueil|Home
+tab_duels|Duels|Duels
+tab_ranking|Classement|Ranking
+tab_profile|Profil|Profile
+tagline|Prouvez que vous connaissez vos mangas.|Prove you know your manga.
+email|Adresse e-mail|Email
+password|Mot de passe|Password
+password_help|10 caractères au moins|At least 10 characters
+new_password|Nouveau mot de passe|New password
+username|Pseudo|Username
+username_help|3 à 20 lettres, chiffres ou _, en commençant par une lettre|3 to 20 letters, digits or _, starting with a letter
+code|Code reçu par e-mail|Code from your email
+sign_in|Se connecter|Sign in
+create_account|Créer un compte|Create account
+have_account|J'ai déjà un compte|I already have an account
+no_account|Je n'ai pas de compte|I don't have an account
+forgot|Mot de passe oublié|Forgot password
+send_code|Envoyer le code|Send the code
+code_sent|Si un compte existe à cette adresse, un code vient d'être envoyé.|If an account uses this email, a code is on its way.
+set_password|Changer le mot de passe|Change password
+password_changed|Mot de passe changé. Connectez-vous.|Password changed. Sign in.
+level|Niveau|Level
+level_n|Niveau %1$d|Level %1$d
+xp_progress|%1$d sur %2$d XP|%1$d of %2$d XP
+days_streak|Jours de suite|Day streak
+streak_todo|Jouez aujourd'hui pour garder votre série.|Play today to keep your streak.
+daily_done|Défi du jour terminé. Le prochain arrive à minuit (UTC).|Today's challenge is done. The next one arrives at midnight UTC.
+play|Jouer|Play
+resume|Reprendre la partie|Resume your game
+resume_detail|%1$d bonnes réponses, %2$d points|%1$d correct answers, %2$d points
+all_modes|Tous les modes|All modes
+week_top|En tête cette semaine|This week's leaders
+played|Déjà joué|Already played
+duel_pitch|Un adversaire, sept questions, douze secondes chacune.|One opponent, seven questions, twelve seconds each.
+find_duel|Trouver un duel|Find a duel
+choose_category|Choisissez une catégorie|Choose a category
+any_category|Toutes|Any
+question_of|Question %1$d sur %2$d|Question %1$d of %2$d
+question_n|Question %1$d|Question %1$d
+lives|Vies : %1$d|Lives: %1$d
+combo|%1$d de suite|%1$d in a row
+validate|Valider|Submit
+skip|Passer|Skip
+order_help|Touchez les éléments dans l'ordre.|Tap the items in order.
+match_help|Touchez un élément à gauche, puis sa paire à droite.|Tap an item on the left, then its match on the right.
+paired_with|associé à %1$s|matched with %1$s
+position_n|position %1$d|position %1$d
+restart|Recommencer|Start over
+your_answer|Votre réponse|Your answer
+hint|Indice (moins de points)|Hint (fewer points)
+hint_n|Indice %1$d|Hint %1$d
+correct|Bonne réponse|Correct
+wrong|Mauvaise réponse|Wrong
+time_up|Temps écoulé|Time's up
+points_won|+%1$d points|+%1$d points
+the_answer|Réponse : %1$s|Answer: %1$s
+next|Question suivante|Next question
+see_result|Voir le résultat|See your result
+report|Signaler la question|Report question
+reported|Merci, la question sera vérifiée.|Thanks, the question will be checked.
+report_wrong|La réponse est fausse|The answer is wrong
+report_ambiguous|Elle est ambiguë|It is ambiguous
+report_typo|Il y a une faute|There is a typo
+quit_title|Quitter la partie ?|Leave the game?
+quit_body|Vous perdrez les points de cette partie.|You will lose the points from this game.
+quit|Quitter|Leave
+stay|Continuer|Keep playing
+perfect|Sans faute|Flawless
+finished|Partie terminée|Game over
+accuracy|Précision|Accuracy
+right_answers|Bonnes réponses|Correct answers
+best_combo|Meilleure série|Best run
+xp_gained|+%1$d XP|+%1$d XP
+xp_capped|Vous avez atteint le maximum d'XP de quiz pour aujourd'hui.|You reached today's quiz XP limit.
+level_up|Vous passez au niveau %1$d|You reached level %1$d
+unlocked|Succès débloqué|Achievement unlocked
+again|Rejouer|Play again
+go_home|Retour à l'accueil|Back to home
+ranked|Duel classé|Ranked duel
+ranked_help|Votre cote est en jeu.|Your rating is at stake.
+casual|Duel amical|Casual duel
+casual_help|Un adversaire au hasard, sans enjeu.|A random opponent, nothing at stake.
+with_friend|Jouer avec un ami|Play with a friend
+create_code|Créer un code|Create a code
+join|Rejoindre|Join
+duel_code|Code du duel|Duel code
+share_code|Partager le code|Share the code
+share_text|Je te défie sur Kizuna. Code du duel : %1$s|I challenge you on Kizuna. Duel code: %1$s
+waiting_friend|Le duel commence dès que votre ami entre ce code.|The duel starts as soon as your friend enters this code.
+searching|Recherche d'un adversaire|Looking for an opponent
+searching_help|L'écart de niveau accepté s'élargit avec l'attente.|The longer you wait, the wider the skill range.
+no_opponent|Aucun adversaire pour l'instant. Réessayez, ou invitez un ami.|No opponent right now. Try again, or invite a friend.
+round_of|Manche %1$d sur %2$d|Round %1$d of %2$d
+get_ready|Préparez-vous|Get ready
+opponent|Adversaire|Opponent
+you|Vous|You
+has_answered|A répondu|Answered
+is_thinking|Réfléchit|Thinking
+reconnecting|Connexion perdue. Reconnexion en cours, le duel continue.|Connection lost. Reconnecting, the duel goes on.
+forfeit|Déclarer forfait|Forfeit
+forfeit_body|Votre adversaire remportera le duel.|Your opponent will win the duel.
+win|Victoire|Victory
+loss|Défaite|Defeat
+draw|Égalité|Draw
+duel_cancelled|Duel annulé|Duel cancelled
+reason_left|Votre adversaire a quitté le duel.|Your opponent left the duel.
+reason_you_left|Vous avez quitté le duel.|You left the duel.
+reason_idle|Personne ne répondait plus.|Nobody was answering any more.
+reason_outage|Kizuna a eu un problème. Votre cote ne change pas.|Kizuna had a problem. Your rating is unchanged.
+reason_expired|L'invitation a expiré.|The invitation expired.
+reason_declined|L'invitation a été refusée.|The invitation was declined.
+rating_change|Cote : %1$d (%2$s)|Rating: %1$d (%2$s)
+rematch|Revanche|Rematch
+invited|Un ami vous défie|A friend challenges you
+accept|Accepter|Accept
+decline|Refuser|Decline
+history|Derniers duels|Recent duels
+no_history|Vos duels apparaîtront ici.|Your duels will appear here.
+deleted_player|Compte supprimé|Deleted account
+board_xp|XP|XP
+board_duel|Duels|Duels
+board_quiz|Quiz|Quiz
+period_week|Semaine|Week
+period_month|Mois|Month
+period_all|Toujours|All time
+scope_global|Monde|World
+scope_country|Pays|Country
+scope_friends|Amis|Friends
+ranking_empty|Personne ici pour l'instant. Jouez une partie pour ouvrir le classement.|Nobody here yet. Play a game to open the ranking.
+achievements|Succès|Achievements
+friends|Amis|Friends
+find_player|Chercher un joueur|Find a player
+no_friends|Ajoutez des amis pour les défier et vous comparer.|Add friends to challenge them and compare scores.
+no_player|Aucun joueur ne correspond.|No player matches.
+add|Ajouter|Add
+request_sent|Demande envoyée|Request sent
+request_received|Vous demande en ami|Wants to be friends
+remove|Retirer|Remove
+challenge|Défier|Challenge
+block|Bloquer|Block
+settings|Réglages|Settings
+avatar|Avatar|Avatar
+avatar_n|Masque %1$s|%1$s mask
+language|Langue des questions|Question language
+theme|Apparence|Appearance
+theme_system|Système|System
+theme_light|Clair|Light
+theme_dark|Sombre|Dark
+visibility|Qui voit mon profil|Who can see my profile
+vis_public|Tout le monde|Everyone
+vis_friends|Mes amis|My friends
+vis_private|Personne|Nobody
+verify_title|Confirmez votre adresse|Confirm your email
+verify_body|Entrez le code envoyé à %1$s pour jouer en classé.|Enter the code sent to %1$s to play ranked duels.
+verify|Confirmer|Confirm
+resend|Renvoyer un code|Send a new code
+logout|Se déconnecter|Sign out
+delete_account|Supprimer mon compte|Delete my account
+delete_body|Votre profil, vos amis et votre progression seront effacés définitivement.|Your profile, friends and progress will be erased for good.
+delete_confirm|Supprimer définitivement|Delete for good
+block_title|Bloquer %1$s ?|Block %1$s?
+block_body|Vous ne pourrez plus vous trouver ni jouer ensemble. L'autre personne n'est pas prévenue.|You will no longer be able to find each other or play together. The other person isn't told.

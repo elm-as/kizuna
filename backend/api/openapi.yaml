@@ -1,0 +1,1190 @@
+openapi: 3.1.0
+info:
+  title: Kizuna API
+  version: 1.0.0
+  description: |
+    Contrat unique des applications iOS et Android. Un test vérifie qu'il décrit exactement les routes du serveur.
+    Toute erreur a la forme `Error` ; `code` est stable et sert de clé de traduction.
+    Codes possibles partout : 401 unauthorized, 403 account_suspended, 404 not_found, 422 validation_failed, 429 rate_limited (avec Retry-After), 500 internal.
+    Listes paginées : passer `next_cursor` dans `cursor` ; son absence marque la fin.
+servers: [{url: /api/v1}]
+security: [{bearer: []}]
+paths:
+  /achievements:
+    get:
+      tags: [progression]
+      summary: 'Succès et avancement'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/AchievementList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/audit:
+    get:
+      tags: [admin]
+      summary: "Journal d'audit"
+      parameters: [{name: before, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Rows'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/questions:
+    get:
+      tags: [admin]
+      summary: 'Lister les questions'
+      parameters: [{name: status, in: query, schema: {type: string}}, {name: category, in: query, schema: {type: string}}, {name: q, in: query, schema: {type: string}}, {name: limit, in: query, schema: {type: string}}, {name: cursor, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/QuestionList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    post:
+      tags: [admin]
+      summary: 'Créer un brouillon'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/QuestionInput'}}}}
+      responses:
+        '201': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Question'}}}}
+        default: {description: "409 duplicate_question", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/questions/import:
+    post:
+      tags: [admin]
+      summary: 'Importer un lot (500 max) ; chaque ligne refusée est détaillée'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ImportInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Object'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/questions/quality:
+    get:
+      tags: [admin]
+      summary: 'Questions suspectes'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Rows'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/questions/{id}:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    put:
+      tags: [admin]
+      summary: 'Modifier un brouillon'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/QuestionInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Question'}}}}
+        default: {description: "409 not_editable", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/questions/{id}/transition:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [admin]
+      summary: 'Faire avancer le cycle de vie'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/TransitionInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "403 self_review, 409 invalid_transition", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/reports:
+    get:
+      tags: [admin]
+      summary: 'Signalements'
+      parameters: [{name: status, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Rows'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/reports/{id}/resolve:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [admin]
+      summary: 'Clore un signalement'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ResolveInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/review-queue:
+    get:
+      tags: [admin]
+      summary: 'Questions à relire'
+      parameters: [{name: limit, in: query, schema: {type: string}}, {name: cursor, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/QuestionList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/settings:
+    get:
+      tags: [admin]
+      summary: 'Réglages'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Rows'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/settings/{key}:
+    parameters: [{name: key, in: path, required: true, schema: {type: string}}]
+    put:
+      tags: [admin]
+      summary: 'Modifier un réglage'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/SettingInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/signals:
+    get:
+      tags: [admin]
+      summary: "Signaux d'activité suspecte"
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Rows'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/stats:
+    get:
+      tags: [admin]
+      summary: 'Indicateurs'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Object'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/users:
+    get:
+      tags: [admin]
+      summary: 'Chercher des comptes'
+      parameters: [{name: q, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Rows'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/users/{id}/roles:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    put:
+      tags: [admin]
+      summary: 'Remplacer les rôles'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RolesInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/users/{id}/suspend:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [admin]
+      summary: 'Suspendre (0 jour = indéterminé)'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/SuspendInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /admin/users/{id}/unsuspend:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [admin]
+      summary: 'Lever une suspension'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: 'Se connecter'
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/LoginInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Auth'}}}}
+        default: {description: "401 invalid_credentials, 403 account_suspended", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: 'Révoquer la session courante'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/password/forgot:
+    post:
+      tags: [auth]
+      summary: "Demander un code de réinitialisation (réponse identique si le compte n'existe pas)"
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/EmailInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/password/reset:
+    post:
+      tags: [auth]
+      summary: 'Choisir un nouveau mot de passe ; toutes les sessions sont révoquées'
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ResetInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "400 invalid_code", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: 'Échanger un jeton de renouvellement (rotation à chaque usage)'
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RefreshInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Tokens'}}}}
+        default: {description: "401 invalid_refresh_token", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: 'Créer un compte et ouvrir une session'
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RegisterInput'}}}}
+      responses:
+        '201': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Auth'}}}}
+        default: {description: "409 email_taken, username_taken", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/verify-email:
+    post:
+      tags: [auth]
+      summary: "Confirmer l'adresse avec le code reçu"
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/CodeInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "400 invalid_code", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /auth/verify-email/resend:
+    post:
+      tags: [auth]
+      summary: 'Renvoyer le code'
+      responses:
+        '204': {description: OK}
+        default: {description: "409 already_verified", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /blocks:
+    get:
+      tags: [social]
+      summary: 'Personnes bloquées'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/PersonList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    post:
+      tags: [social]
+      summary: 'Bloquer'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/UsernameInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /blocks/{id}:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    delete:
+      tags: [social]
+      summary: 'Débloquer'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels:
+    get:
+      tags: [duels]
+      summary: 'Historique des duels'
+      parameters: [{name: limit, in: query, schema: {type: string}}, {name: cursor, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/DuelHistory'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    post:
+      tags: [duels]
+      summary: 'Inviter un ami, ou créer un code à partager'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DuelInput'}}}}
+      responses:
+        '201': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "403 not_friends, 409 already_in_duel", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/join:
+    post:
+      tags: [duels]
+      summary: 'Rejoindre avec un code'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/CodeInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "404 invite_not_found, 409 own_duel", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/{id}:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    get:
+      tags: [duels]
+      summary: "Instantané du duel, vu par l'appelant. Sert aussi de repli si le temps réel est coupé."
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/{id}/accept:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [duels]
+      summary: 'Accepter une invitation'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "409 duel_unavailable, already_in_duel", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/{id}/answers:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [duels]
+      summary: 'Répondre à la manche. Idempotent : seul le premier envoi compte.'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DuelAnswerInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "409 round_closed", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/{id}/decline:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [duels]
+      summary: "Refuser l'invitation, ou l'annuler si on l'a créée"
+      responses:
+        '204': {description: OK}
+        default: {description: "409 duel_unavailable", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/{id}/forfeit:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [duels]
+      summary: 'Déclarer forfait'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /duels/{id}/rematch:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [duels]
+      summary: 'Demander ou accepter une revanche'
+      responses:
+        '201': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Duel'}}}}
+        default: {description: "409 rematch_expired", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /friends:
+    get:
+      tags: [social]
+      summary: 'Amis et demandes en cours'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/PersonList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /friends/requests:
+    post:
+      tags: [social]
+      summary: 'Demander en ami ; deux demandes croisées valent acceptation'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/UsernameInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Relation'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /friends/{id}:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    delete:
+      tags: [social]
+      summary: 'Retirer un ami, refuser ou annuler une demande'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /friends/{id}/accept:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [social]
+      summary: 'Accepter une demande'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /home:
+    get:
+      tags: [accueil]
+      summary: "Blocs de l'accueil dans l'ordre configuré côté serveur. Ignorer les types inconnus."
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Home'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /leaderboards:
+    get:
+      tags: [accueil]
+      summary: 'Classements'
+      parameters: [{name: board, in: query, schema: {type: string}}, {name: period, in: query, schema: {type: string}}, {name: scope, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Leaderboard'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /matchmaking:
+    get:
+      tags: [duels]
+      summary: 'Où en est ma recherche'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/QueueStatus'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    post:
+      tags: [duels]
+      summary: 'Chercher un adversaire'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/QueueInput'}}}}
+      responses:
+        '202': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/QueueStatus'}}}}
+        default: {description: "403 email_not_verified, 409 already_in_duel", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    delete:
+      tags: [duels]
+      summary: 'Arrêter la recherche'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /notifications:
+    get:
+      tags: [progression]
+      summary: 'Notifications, de la plus récente à la plus ancienne'
+      parameters: [{name: limit, in: query, schema: {type: string}}, {name: cursor, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/NotificationList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /notifications/read:
+    post:
+      tags: [progression]
+      summary: 'Tout marquer comme lu'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /profiles/{username}:
+    parameters: [{name: username, in: path, required: true, schema: {type: string}}]
+    get:
+      tags: [profil]
+      summary: 'Profil public'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/PublicProfile'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /progress:
+    get:
+      tags: [progression]
+      summary: 'Niveau, XP, série et compteurs'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Progress'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /quizzes/categories:
+    get:
+      tags: [quiz]
+      summary: 'Catégories'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/CategoryList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /quizzes/modes:
+    get:
+      tags: [quiz]
+      summary: 'Modes de jeu'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/ModeList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /realtime:
+    get:
+      tags: [duels]
+      summary: 'WebSocket (en-tête Authorization). Voir documentation/realtime.md.'
+      responses:
+        '101': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /reports:
+    post:
+      tags: [social]
+      summary: 'Signaler un joueur ou une question'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ReportInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions:
+    post:
+      tags: [quiz]
+      summary: 'Démarrer une partie (200 si un défi en cours est repris)'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/SessionInput'}}}}
+      responses:
+        '201': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}}
+        default: {description: "409 not_enough_questions, challenge_already_played", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    get:
+      tags: [quiz]
+      summary: 'Historique des parties'
+      parameters: [{name: limit, in: query, schema: {type: string}}, {name: cursor, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/SessionHistory'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions/{id}:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    get:
+      tags: [quiz]
+      summary: "État d'une partie"
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions/{id}/abandon:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [quiz]
+      summary: 'Abandonner sans gain'
+      responses:
+        '204': {description: OK}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions/{id}/answers:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [quiz]
+      summary: 'Répondre. Idempotent : seul le premier envoi compte.'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/AnswerInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/AnswerResult'}}}}
+        default: {description: "409 question_not_open, session_closed ; 422 invalid_answer", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions/{id}/hints:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [quiz]
+      summary: 'Révéler un indice (réduit les points)'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/HintInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}}
+        default: {description: "409 no_more_hints, question_not_open", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions/{id}/next:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    post:
+      tags: [quiz]
+      summary: "Ouvrir la question suivante. Idempotent tant qu'une question est ouverte."
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Session'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /sessions/{id}/review:
+    parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+    get:
+      tags: [quiz]
+      summary: 'Relire une partie terminée'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/ReviewList'}}}}
+        default: {description: "409 session_active", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /users/me:
+    get:
+      tags: [profil]
+      summary: 'Mon profil'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Me'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    patch:
+      tags: [profil]
+      summary: 'Modifier mon profil (champs absents inchangés)'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/MeInput'}}}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Me'}}}}
+        default: {description: "409 timezone_cooldown", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    delete:
+      tags: [profil]
+      summary: 'Supprimer définitivement mon compte'
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/PasswordInput'}}}}
+      responses:
+        '204': {description: OK}
+        default: {description: "403 wrong_password", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /users/me/export:
+    get:
+      tags: [profil]
+      summary: 'Exporter mes données'
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Object'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /users/search:
+    get:
+      tags: [social]
+      summary: 'Chercher un joueur par début de pseudo'
+      parameters: [{name: q, in: query, schema: {type: string}}]
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/PersonList'}}}}
+        default: {description: "Erreur", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+  schemas:
+    Object:
+      type: object
+      additionalProperties: true
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: object, required: [code, message], properties: {code: {type: string}, message: {type: string}, fields: {type: object, additionalProperties: {type: string}}, request_id: {type: string}}}
+    Tokens:
+      type: object
+      required: [access_token, refresh_token, expires_in]
+      properties:
+        access_token: {type: string}
+        refresh_token: {type: string}
+        expires_in: {type: integer}
+    Auth:
+      type: object
+      required: [tokens, profile]
+      properties:
+        tokens: {$ref: '#/components/schemas/Tokens'}
+        profile: {$ref: '#/components/schemas/Me'}
+    RegisterInput:
+      type: object
+      required: [email, password, username]
+      properties:
+        email: {type: string}
+        password: {type: string}
+        username: {type: string}
+        language: {type: string}
+        timezone: {type: string}
+        country: {type: string}
+        device_name: {type: string}
+        platform: {type: string}
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string}
+        password: {type: string}
+        device_name: {type: string}
+        platform: {type: string}
+    RefreshInput:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: {type: string}
+    CodeInput:
+      type: object
+      required: [code]
+      properties:
+        code: {type: string}
+    EmailInput:
+      type: object
+      required: [email]
+      properties:
+        email: {type: string}
+    PasswordInput:
+      type: object
+      required: [password]
+      properties:
+        password: {type: string}
+    ResetInput:
+      type: object
+      required: [email, code, new_password]
+      properties:
+        email: {type: string}
+        code: {type: string}
+        new_password: {type: string}
+    Me:
+      type: object
+      required: [id, username, email, email_verified, bio, avatar, country, language, timezone, visibility, favorite_genres, joined_at, permissions]
+      properties:
+        id: {type: string}
+        username: {type: string}
+        email: {type: string}
+        email_verified: {type: boolean}
+        bio: {type: string}
+        avatar: {type: string}
+        country: {type: [string, 'null']}
+        language: {type: string}
+        timezone: {type: string}
+        visibility: {type: string, enum: [public, friends, private]}
+        favorite_genres: {type: array, items: {type: string}}
+        joined_at: {type: string, format: date-time}
+        permissions: {type: array, items: {type: string}}
+    MeInput:
+      type: object
+      properties:
+        bio: {type: string}
+        avatar: {type: string}
+        country: {type: string}
+        language: {type: string}
+        timezone: {type: string}
+        visibility: {type: string}
+        favorite_genres: {type: array, items: {type: string}}
+    PublicStats:
+      type: object
+      required: [xp, level, rating, duels, wins, streak]
+      properties:
+        xp: {type: integer}
+        level: {type: integer}
+        rating: {type: integer}
+        duels: {type: integer}
+        wins: {type: integer}
+        streak: {type: integer}
+    PublicProfile:
+      type: object
+      required: [id, username, avatar, bio, country, joined_at, favorite_genres, restricted, relation]
+      properties:
+        id: {type: string}
+        username: {type: string}
+        avatar: {type: string}
+        bio: {type: string}
+        country: {type: [string, 'null']}
+        joined_at: {type: string, format: date-time}
+        favorite_genres: {type: array, items: {type: string}}
+        restricted: {type: boolean}
+        relation: {type: string, enum: [self, friend, request_sent, request_received, none]}
+        stats: {$ref: '#/components/schemas/PublicStats'}
+        achievements: {type: array, items: {type: string}}
+    Streak:
+      type: object
+      required: [current, longest, played_today]
+      properties:
+        current: {type: integer}
+        longest: {type: integer}
+        played_today: {type: boolean}
+    Level:
+      type: object
+      required: [level, xp, xp_into_level, xp_for_next]
+      properties:
+        level: {type: integer}
+        xp: {type: integer}
+        xp_into_level: {type: integer}
+        xp_for_next: {type: integer}
+    Progress:
+      type: object
+      required: [level, xp, xp_into_level, xp_for_next, streak, counters]
+      properties:
+        level: {type: integer}
+        xp: {type: integer}
+        xp_into_level: {type: integer}
+        xp_for_next: {type: integer}
+        streak: {$ref: '#/components/schemas/Streak'}
+        counters: {type: object, additionalProperties: {type: integer}}
+    Achievement:
+      type: object
+      required: [code, name, description, icon, rarity, xp, progress, threshold, unlocked_at]
+      properties:
+        code: {type: string}
+        name: {type: string}
+        description: {type: string}
+        icon: {type: string}
+        rarity: {type: string, enum: [common, rare, epic, legendary]}
+        xp: {type: integer}
+        progress: {type: integer}
+        threshold: {type: integer}
+        unlocked_at: {type: [string, 'null'], format: date-time}
+    AchievementList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Achievement'}}
+    Notification:
+      type: object
+      required: [id, type, data, created_at, read_at]
+      properties:
+        id: {type: string}
+        type: {type: string}
+        data: {type: object, additionalProperties: true}
+        created_at: {type: string, format: date-time}
+        read_at: {type: [string, 'null'], format: date-time}
+    NotificationList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Notification'}}
+        next_cursor: {type: string}
+    HomeSection:
+      type: object
+      required: [type, data]
+      properties:
+        type: {type: string}
+        data: {type: object, additionalProperties: true}
+    Home:
+      type: object
+      required: [progress, unread_notifications, sections]
+      properties:
+        progress: {$ref: '#/components/schemas/Progress'}
+        unread_notifications: {type: integer}
+        sections: {type: array, items: {$ref: '#/components/schemas/HomeSection'}}
+    LeaderboardRow:
+      type: object
+      required: [rank, username, avatar, country, level, score, is_me]
+      properties:
+        rank: {type: integer}
+        username: {type: string}
+        avatar: {type: string}
+        country: {type: [string, 'null']}
+        level: {type: integer}
+        score: {type: integer}
+        is_me: {type: boolean}
+    Leaderboard:
+      type: object
+      required: [board, period, scope, items, me]
+      properties:
+        board: {type: string}
+        period: {type: string}
+        scope: {type: string}
+        items: {type: array, items: {$ref: '#/components/schemas/LeaderboardRow'}}
+        me: {oneOf: [{$ref: '#/components/schemas/LeaderboardRow'}, {type: 'null'}]}
+    Mode:
+      type: object
+      required: [code, name, description, questions, lives, total_ms, challenge, played]
+      properties:
+        code: {type: string}
+        name: {type: string}
+        description: {type: string}
+        questions: {type: integer}
+        lives: {type: integer}
+        total_ms: {type: integer}
+        challenge: {type: string}
+        played: {type: boolean}
+    ModeList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Mode'}}
+    Category:
+      type: object
+      required: [id, name, icon, questions]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        icon: {type: string}
+        questions: {type: integer}
+    CategoryList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Category'}}
+    SessionInput:
+      type: object
+      required: [mode]
+      properties:
+        mode: {type: string}
+        category: {type: [string, 'null']}
+        difficulty: {type: [integer, 'null']}
+        language: {type: string}
+    Option:
+      type: object
+      required: [id, label]
+      properties:
+        id: {type: string}
+        label: {type: string}
+    Media:
+      type: object
+      required: [type, url, alt, credit]
+      properties:
+        type: {type: string}
+        url: {type: string}
+        alt: {type: string}
+        credit: {type: string}
+    Answer:
+      type: object
+      properties:
+        choice: {type: string}
+        order: {type: array, items: {type: string}}
+        pairs: {type: object, additionalProperties: {type: string}}
+        text: {type: string}
+    QuizQuestion:
+      type: object
+      required: [index, format, interaction, prompt, difficulty, category, media, options, left, right, hints, hints_total, time_limit_ms, remaining_ms, max_points]
+      properties:
+        index: {type: integer}
+        format: {type: string}
+        interaction: {type: string, enum: [choice, boolean, ordering, matching, text]}
+        prompt: {type: string}
+        difficulty: {type: integer}
+        category: {type: string}
+        media: {type: array, items: {$ref: '#/components/schemas/Media'}}
+        options: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        left: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        right: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        hints: {type: array, items: {type: string}}
+        hints_total: {type: integer}
+        time_limit_ms: {type: integer}
+        remaining_ms: {type: integer}
+        max_points: {type: integer}
+    Unlocked:
+      type: object
+      required: [code, name, icon, rarity, xp]
+      properties:
+        code: {type: string}
+        name: {type: string}
+        icon: {type: string}
+        rarity: {type: string}
+        xp: {type: integer}
+    Outcome:
+      type: object
+      required: [xp_gained, level_before, level, streak, streak_extended, achievements]
+      properties:
+        xp_gained: {type: integer}
+        level_before: {type: integer}
+        level: {$ref: '#/components/schemas/Level'}
+        streak: {type: integer}
+        streak_extended: {type: boolean}
+        achievements: {type: array, items: {$ref: '#/components/schemas/Unlocked'}}
+    SessionResult:
+      type: object
+      required: [score, correct, answered, accuracy, best_combo, perfect, xp_capped, progression]
+      properties:
+        score: {type: integer}
+        correct: {type: integer}
+        answered: {type: integer}
+        accuracy: {type: number}
+        best_combo: {type: integer}
+        perfect: {type: boolean}
+        xp_capped: {type: boolean}
+        progression: {$ref: '#/components/schemas/Outcome'}
+    Session:
+      type: object
+      required: [id, mode, category, difficulty, status, total_questions, answered, correct, score, combo, lives, remaining_ms, started_at, question]
+      properties:
+        id: {type: string}
+        mode: {type: string}
+        category: {type: [string, 'null']}
+        difficulty: {type: [integer, 'null']}
+        status: {type: string, enum: [active, completed, abandoned, expired]}
+        total_questions: {type: integer}
+        answered: {type: integer}
+        correct: {type: integer}
+        score: {type: integer}
+        combo: {type: integer}
+        lives: {type: [integer, 'null']}
+        remaining_ms: {type: [integer, 'null']}
+        started_at: {type: string, format: date-time}
+        question: {oneOf: [{$ref: '#/components/schemas/QuizQuestion'}, {type: 'null'}]}
+        result: {$ref: '#/components/schemas/SessionResult'}
+    SessionSummary:
+      type: object
+      required: [id, mode, mode_name, category, status, score, correct, answered, started_at]
+      properties:
+        id: {type: string}
+        mode: {type: string}
+        mode_name: {type: string}
+        category: {type: [string, 'null']}
+        status: {type: string}
+        score: {type: integer}
+        correct: {type: integer}
+        answered: {type: integer}
+        started_at: {type: string, format: date-time}
+    SessionHistory:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/SessionSummary'}}
+        next_cursor: {type: string}
+    AnswerInput:
+      type: object
+      required: [index, answer]
+      properties:
+        index: {type: integer}
+        answer: {oneOf: [{$ref: '#/components/schemas/Answer'}, {type: 'null'}]}
+    HintInput:
+      type: object
+      required: [index, known]
+      properties:
+        index: {type: integer}
+        known: {type: integer}
+    AnswerResult:
+      type: object
+      required: [index, correct, timed_out, points, solution, explanation, session]
+      properties:
+        index: {type: integer}
+        correct: {type: boolean}
+        timed_out: {type: boolean}
+        points: {type: integer}
+        solution: {$ref: '#/components/schemas/Answer'}
+        explanation: {type: string}
+        session: {$ref: '#/components/schemas/Session'}
+    ReviewItem:
+      type: object
+      required: [index, format, interaction, prompt, difficulty, category, media, options, left, right, hints, hints_total, correct, points, answer, solution, explanation]
+      properties:
+        index: {type: integer}
+        format: {type: string}
+        interaction: {type: string}
+        prompt: {type: string}
+        difficulty: {type: integer}
+        category: {type: string}
+        media: {type: array, items: {$ref: '#/components/schemas/Media'}}
+        options: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        left: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        right: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        hints: {type: array, items: {type: string}}
+        hints_total: {type: integer}
+        correct: {type: boolean}
+        points: {type: integer}
+        answer: {oneOf: [{$ref: '#/components/schemas/Answer'}, {type: 'null'}]}
+        solution: {$ref: '#/components/schemas/Answer'}
+        explanation: {type: string}
+    ReviewList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/ReviewItem'}}
+    QueueInput:
+      type: object
+      required: [kind]
+      properties:
+        kind: {type: string, enum: [ranked, casual]}
+        category: {type: [string, 'null']}
+    QueueStatus:
+      type: object
+      required: [status, duel_id, waited_ms]
+      properties:
+        status: {type: string, enum: [idle, searching, matched]}
+        duel_id: {type: [string, 'null']}
+        waited_ms: {type: integer}
+    DuelInput:
+      type: object
+      properties:
+        opponent: {type: [string, 'null']}
+        category: {type: [string, 'null']}
+    DuelAnswerInput:
+      type: object
+      required: [round, choice]
+      properties:
+        round: {type: integer}
+        choice: {type: string}
+    DuelPlayer:
+      type: object
+      required: [username, avatar, rating, division, score, correct, total_ms, answered]
+      properties:
+        username: {type: string}
+        avatar: {type: string}
+        rating: {type: integer}
+        division: {type: string}
+        score: {type: integer}
+        correct: {type: integer}
+        total_ms: {type: integer}
+        answered: {type: boolean}
+    DuelRound:
+      type: object
+      required: [round, format, interaction, prompt, difficulty, category, media, options, left, right, hints, hints_total, time_limit_ms, remaining_ms, my_choice, solution, explanation, opponent_choice, my_points, opponent_points]
+      properties:
+        round: {type: integer}
+        format: {type: string}
+        interaction: {type: string}
+        prompt: {type: string}
+        difficulty: {type: integer}
+        category: {type: string}
+        media: {type: array, items: {$ref: '#/components/schemas/Media'}}
+        options: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        left: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        right: {type: array, items: {$ref: '#/components/schemas/Option'}}
+        hints: {type: array, items: {type: string}}
+        hints_total: {type: integer}
+        time_limit_ms: {type: integer}
+        remaining_ms: {type: integer}
+        my_choice: {type: [string, 'null']}
+        solution: {type: [string, 'null']}
+        explanation: {type: string}
+        opponent_choice: {type: [string, 'null']}
+        my_points: {type: integer}
+        opponent_points: {type: integer}
+    DuelResult:
+      type: object
+      required: [outcome, reason, rating_before, rating_delta, xp]
+      properties:
+        outcome: {type: string, enum: [win, loss, draw, none]}
+        reason: {type: string}
+        rating_before: {type: [integer, 'null']}
+        rating_delta: {type: [integer, 'null']}
+        xp: {type: integer}
+    Duel:
+      type: object
+      required: [id, seq, kind, state, category, round, total_rounds, remaining_ms, invite_code, me, opponent, current, result, created_at]
+      properties:
+        id: {type: string}
+        seq: {type: integer}
+        kind: {type: string, enum: [ranked, casual, friend]}
+        state: {type: string, enum: [WAITING, READY, IN_PROGRESS, ROUND_COMPLETED, FINISHED, CANCELLED, EXPIRED, ABANDONED, DISPUTED]}
+        category: {type: [string, 'null']}
+        round: {type: integer}
+        total_rounds: {type: integer}
+        remaining_ms: {type: integer}
+        invite_code: {type: [string, 'null']}
+        me: {oneOf: [{$ref: '#/components/schemas/DuelPlayer'}, {type: 'null'}]}
+        opponent: {oneOf: [{$ref: '#/components/schemas/DuelPlayer'}, {type: 'null'}]}
+        current: {oneOf: [{$ref: '#/components/schemas/DuelRound'}, {type: 'null'}]}
+        result: {oneOf: [{$ref: '#/components/schemas/DuelResult'}, {type: 'null'}]}
+        created_at: {type: string, format: date-time}
+    DuelSummary:
+      type: object
+      required: [id, kind, state, opponent, opponent_avatar, outcome, score, opponent_score, rating_delta, finished_at]
+      properties:
+        id: {type: string}
+        kind: {type: string}
+        state: {type: string}
+        opponent: {type: string}
+        opponent_avatar: {type: string}
+        outcome: {type: string}
+        score: {type: integer}
+        opponent_score: {type: integer}
+        rating_delta: {type: [integer, 'null']}
+        finished_at: {type: string, format: date-time}
+    DuelHistory:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/DuelSummary'}}
+        next_cursor: {type: string}
+    UsernameInput:
+      type: object
+      required: [username]
+      properties:
+        username: {type: string}
+    Relation:
+      type: object
+      required: [id, relation]
+      properties:
+        id: {type: string}
+        relation: {type: string}
+    Person:
+      type: object
+      required: [id, username, avatar, level, rating, relation]
+      properties:
+        id: {type: string}
+        username: {type: string}
+        avatar: {type: string}
+        level: {type: integer}
+        rating: {type: integer}
+        relation: {type: string}
+    PersonList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Person'}}
+    ReportInput:
+      type: object
+      required: [target_type, reason]
+      properties:
+        target_type: {type: string, enum: [user, question]}
+        username: {type: string}
+        session_id: {type: string}
+        index: {type: integer}
+        reason: {type: string}
+        note: {type: string}
+    Translation:
+      type: object
+      required: [prompt, explanation]
+      properties:
+        prompt: {type: string}
+        explanation: {type: string}
+        labels: {type: object, additionalProperties: {type: string}}
+        hints: {type: array, items: {type: string}}
+        accepted: {type: array, items: {type: string}}
+    QuestionInput:
+      type: object
+      required: [format, difficulty, category, solution, translations]
+      properties:
+        format: {type: string}
+        difficulty: {type: integer}
+        category: {type: string}
+        work: {type: [string, 'null']}
+        solution: {type: object, additionalProperties: true}
+        media: {type: array, items: {type: object, additionalProperties: true}}
+        tags: {type: array, items: {type: string}}
+        translations: {type: object, additionalProperties: {$ref: '#/components/schemas/Translation'}}
+    Question:
+      type: object
+      required: [id, format, interaction, difficulty, category, work, status, solution, media, tags, translations, author_id, served_count, correct_count, version, updated_at]
+      properties:
+        id: {type: string}
+        format: {type: string}
+        interaction: {type: string}
+        difficulty: {type: integer}
+        category: {type: string}
+        work: {type: [string, 'null']}
+        status: {type: string}
+        solution: {type: object, additionalProperties: true}
+        media: {type: array, items: {type: object, additionalProperties: true}}
+        tags: {type: array, items: {type: string}}
+        translations: {type: object, additionalProperties: {$ref: '#/components/schemas/Translation'}}
+        author_id: {type: [string, 'null']}
+        served_count: {type: integer}
+        correct_count: {type: integer}
+        version: {type: integer}
+        updated_at: {type: string, format: date-time}
+    QuestionList:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Question'}}
+        next_cursor: {type: string}
+    ImportInput:
+      type: object
+      required: [questions]
+      properties:
+        questions: {type: array, items: {$ref: '#/components/schemas/QuestionInput'}}
+    TransitionInput:
+      type: object
+      required: [to]
+      properties:
+        to: {type: string, enum: [draft, review, approved, published, archived]}
+        note: {type: string}
+    SuspendInput:
+      type: object
+      required: [days, reason]
+      properties:
+        days: {type: integer}
+        reason: {type: string}
+    RolesInput:
+      type: object
+      required: [roles]
+      properties:
+        roles: {type: array, items: {type: string}}
+    ResolveInput:
+      type: object
+      required: [status]
+      properties:
+        status: {type: string, enum: [resolved, dismissed]}
+        resolution: {type: string}
+    SettingInput:
+      type: object
+      required: [value]
+      properties:
+        value: {}
+    Rows:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {type: object, additionalProperties: true}}

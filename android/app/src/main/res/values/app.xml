@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Kizuna</string>
+    <color name="paper">#E9ECEE</color>
+    <color name="brand">#FFE27A</color>
+    <style name="Theme.Kizuna" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+    </style>
+    <style name="Theme.Kizuna.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/paper</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Kizuna</item>
+    </style>
+</resources>

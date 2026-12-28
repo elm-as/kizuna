@@ -1,0 +1,2586 @@
+{
+ "works": [
+  {
+   "slug": "one-piece",
+   "kind": "manga",
+   "title": "One Piece",
+   "authors": [
+    "Eiichiro Oda"
+   ],
+   "genres": [
+    "shonen",
+    "adventure"
+   ],
+   "start_year": 1997,
+   "alt_titles": []
+  },
+  {
+   "slug": "naruto",
+   "kind": "manga",
+   "title": "Naruto",
+   "authors": [
+    "Masashi Kishimoto"
+   ],
+   "genres": [
+    "shonen",
+    "action"
+   ],
+   "start_year": 1999,
+   "alt_titles": []
+  },
+  {
+   "slug": "bleach",
+   "kind": "manga",
+   "title": "Bleach",
+   "authors": [
+    "Tite Kubo"
+   ],
+   "genres": [
+    "shonen",
+    "supernatural"
+   ],
+   "start_year": 2001,
+   "alt_titles": []
+  },
+  {
+   "slug": "dragon-ball",
+   "kind": "manga",
+   "title": "Dragon Ball",
+   "authors": [
+    "Akira Toriyama"
+   ],
+   "genres": [
+    "shonen",
+    "adventure"
+   ],
+   "start_year": 1984,
+   "alt_titles": []
+  },
+  {
+   "slug": "death-note",
+   "kind": "manga",
+   "title": "Death Note",
+   "authors": [
+    "Tsugumi Ohba",
+    "Takeshi Obata"
+   ],
+   "genres": [
+    "shonen",
+    "thriller"
+   ],
+   "start_year": 2003,
+   "alt_titles": []
+  },
+  {
+   "slug": "fullmetal-alchemist",
+   "kind": "manga",
+   "title": "Fullmetal Alchemist",
+   "authors": [
+    "Hiromu Arakawa"
+   ],
+   "genres": [
+    "shonen",
+    "fantasy"
+   ],
+   "start_year": 2001,
+   "alt_titles": [
+    "Hagane no Renkinjutsushi"
+   ]
+  },
+  {
+   "slug": "attack-on-titan",
+   "kind": "manga",
+   "title": "Attack on Titan",
+   "authors": [
+    "Hajime Isayama"
+   ],
+   "genres": [
+    "shonen",
+    "dark-fantasy"
+   ],
+   "start_year": 2009,
+   "alt_titles": [
+    "L'Attaque des Titans",
+    "Shingeki no Kyojin"
+   ]
+  },
+  {
+   "slug": "berserk",
+   "kind": "manga",
+   "title": "Berserk",
+   "authors": [
+    "Kentaro Miura"
+   ],
+   "genres": [
+    "seinen",
+    "dark-fantasy"
+   ],
+   "start_year": 1989,
+   "alt_titles": []
+  },
+  {
+   "slug": "vinland-saga",
+   "kind": "manga",
+   "title": "Vinland Saga",
+   "authors": [
+    "Makoto Yukimura"
+   ],
+   "genres": [
+    "seinen",
+    "historical"
+   ],
+   "start_year": 2005,
+   "alt_titles": []
+  },
+  {
+   "slug": "monster",
+   "kind": "manga",
+   "title": "Monster",
+   "authors": [
+    "Naoki Urasawa"
+   ],
+   "genres": [
+    "seinen",
+    "thriller"
+   ],
+   "start_year": 1994,
+   "alt_titles": []
+  },
+  {
+   "slug": "vagabond",
+   "kind": "manga",
+   "title": "Vagabond",
+   "authors": [
+    "Takehiko Inoue"
+   ],
+   "genres": [
+    "seinen",
+    "historical"
+   ],
+   "start_year": 1998,
+   "alt_titles": []
+  },
+  {
+   "slug": "slam-dunk",
+   "kind": "manga",
+   "title": "Slam Dunk",
+   "authors": [
+    "Takehiko Inoue"
+   ],
+   "genres": [
+    "shonen",
+    "sports"
+   ],
+   "start_year": 1990,
+   "alt_titles": []
+  },
+  {
+   "slug": "jujutsu-kaisen",
+   "kind": "manga",
+   "title": "Jujutsu Kaisen",
+   "authors": [
+    "Gege Akutami"
+   ],
+   "genres": [
+    "shonen",
+    "supernatural"
+   ],
+   "start_year": 2018,
+   "alt_titles": []
+  },
+  {
+   "slug": "demon-slayer",
+   "kind": "manga",
+   "title": "Demon Slayer",
+   "authors": [
+    "Koyoharu Gotouge"
+   ],
+   "genres": [
+    "shonen",
+    "supernatural"
+   ],
+   "start_year": 2016,
+   "alt_titles": [
+    "Kimetsu no Yaiba"
+   ]
+  },
+  {
+   "slug": "my-hero-academia",
+   "kind": "manga",
+   "title": "My Hero Academia",
+   "authors": [
+    "Kohei Horikoshi"
+   ],
+   "genres": [
+    "shonen",
+    "action"
+   ],
+   "start_year": 2014,
+   "alt_titles": [
+    "Boku no Hero Academia"
+   ]
+  },
+  {
+   "slug": "hunter-x-hunter",
+   "kind": "manga",
+   "title": "Hunter x Hunter",
+   "authors": [
+    "Yoshihiro Togashi"
+   ],
+   "genres": [
+    "shonen",
+    "adventure"
+   ],
+   "start_year": 1998,
+   "alt_titles": []
+  },
+  {
+   "slug": "chainsaw-man",
+   "kind": "manga",
+   "title": "Chainsaw Man",
+   "authors": [
+    "Tatsuki Fujimoto"
+   ],
+   "genres": [
+    "shonen",
+    "dark-fantasy"
+   ],
+   "start_year": 2018,
+   "alt_titles": []
+  },
+  {
+   "slug": "tokyo-ghoul",
+   "kind": "manga",
+   "title": "Tokyo Ghoul",
+   "authors": [
+    "Sui Ishida"
+   ],
+   "genres": [
+    "seinen",
+    "horror"
+   ],
+   "start_year": 2011,
+   "alt_titles": []
+  },
+  {
+   "slug": "akira",
+   "kind": "manga",
+   "title": "Akira",
+   "authors": [
+    "Katsuhiro Otomo"
+   ],
+   "genres": [
+    "seinen",
+    "science-fiction"
+   ],
+   "start_year": 1982,
+   "alt_titles": []
+  },
+  {
+   "slug": "sailor-moon",
+   "kind": "manga",
+   "title": "Sailor Moon",
+   "authors": [
+    "Naoko Takeuchi"
+   ],
+   "genres": [
+    "shojo",
+    "magical-girl"
+   ],
+   "start_year": 1991,
+   "alt_titles": []
+  },
+  {
+   "slug": "spy-x-family",
+   "kind": "manga",
+   "title": "Spy x Family",
+   "authors": [
+    "Tatsuya Endo"
+   ],
+   "genres": [
+    "shonen",
+    "comedy"
+   ],
+   "start_year": 2019,
+   "alt_titles": []
+  },
+  {
+   "slug": "one-punch-man",
+   "kind": "manga",
+   "title": "One Punch Man",
+   "authors": [
+    "ONE",
+    "Yusuke Murata"
+   ],
+   "genres": [
+    "seinen",
+    "action"
+   ],
+   "start_year": 2012,
+   "alt_titles": []
+  },
+  {
+   "slug": "haikyu",
+   "kind": "manga",
+   "title": "Haikyu!!",
+   "authors": [
+    "Haruichi Furudate"
+   ],
+   "genres": [
+    "shonen",
+    "sports"
+   ],
+   "start_year": 2012,
+   "alt_titles": []
+  },
+  {
+   "slug": "solo-leveling",
+   "kind": "webtoon",
+   "title": "Solo Leveling",
+   "authors": [
+    "Chugong",
+    "DUBU"
+   ],
+   "genres": [
+    "action",
+    "fantasy"
+   ],
+   "start_year": 2018,
+   "alt_titles": [
+    "Na Honjaman Level Up"
+   ]
+  },
+  {
+   "slug": "tower-of-god",
+   "kind": "webtoon",
+   "title": "Tower of God",
+   "authors": [
+    "SIU"
+   ],
+   "genres": [
+    "action",
+    "fantasy"
+   ],
+   "start_year": 2010,
+   "alt_titles": [
+    "Sin-ui Tap"
+   ]
+  },
+  {
+   "slug": "god-of-high-school",
+   "kind": "webtoon",
+   "title": "The God of High School",
+   "authors": [
+    "Yongje Park"
+   ],
+   "genres": [
+    "action",
+    "martial-arts"
+   ],
+   "start_year": 2011,
+   "alt_titles": []
+  },
+  {
+   "slug": "noblesse",
+   "kind": "webtoon",
+   "title": "Noblesse",
+   "authors": [
+    "Son Jeho",
+    "Lee Kwangsu"
+   ],
+   "genres": [
+    "action",
+    "supernatural"
+   ],
+   "start_year": 2007,
+   "alt_titles": []
+  },
+  {
+   "slug": "lookism",
+   "kind": "webtoon",
+   "title": "Lookism",
+   "authors": [
+    "Park Tae-joon"
+   ],
+   "genres": [
+    "drama",
+    "action"
+   ],
+   "start_year": 2014,
+   "alt_titles": []
+  },
+  {
+   "slug": "lore-olympus",
+   "kind": "webtoon",
+   "title": "Lore Olympus",
+   "authors": [
+    "Rachel Smythe"
+   ],
+   "genres": [
+    "romance",
+    "mythology"
+   ],
+   "start_year": 2018,
+   "alt_titles": []
+  },
+  {
+   "slug": "sweet-home",
+   "kind": "webtoon",
+   "title": "Sweet Home",
+   "authors": [
+    "Kim Carnby",
+    "Hwang Young-chan"
+   ],
+   "genres": [
+    "horror",
+    "thriller"
+   ],
+   "start_year": 2017,
+   "alt_titles": []
+  }
+ ],
+ "questions": [
+  {
+   "format": "multiple_choice",
+   "difficulty": 1,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel est le rêve de Monkey D. Luffy ?",
+     "explanation": "Luffy l'annonce dès le premier chapitre. La carte du monde est le rêve de Nami, le titre de meilleur sabreur celui de Zoro.",
+     "labels": {
+      "a": "Devenir le roi des pirates",
+      "b": "Devenir amiral de la Marine",
+      "c": "Dresser la carte du monde",
+      "d": "Devenir le meilleur sabreur"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is Monkey D. Luffy's dream?",
+     "explanation": "Luffy says so from the very first chapter. Mapping the world is Nami's dream, and becoming the greatest swordsman is Zoro's.",
+     "labels": {
+      "a": "Become King of the Pirates",
+      "b": "Become a Navy admiral",
+      "c": "Draw a map of the world",
+      "d": "Become the greatest swordsman"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "one-piece"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 1,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quelle créature est scellée en Naruto Uzumaki ?",
+     "explanation": "Kurama, le renard à neuf queues, a été scellé en Naruto le jour de sa naissance.",
+     "labels": {
+      "a": "Le renard à neuf queues",
+      "b": "Le blaireau à une queue",
+      "c": "Le bœuf à huit queues",
+      "d": "Le chat à deux queues"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which creature is sealed inside Naruto Uzumaki?",
+     "explanation": "Kurama, the Nine-Tailed Fox, was sealed inside Naruto on the day he was born.",
+     "labels": {
+      "a": "The Nine-Tailed Fox",
+      "b": "The One-Tail",
+      "c": "The Eight-Tails",
+      "d": "The Two-Tails"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "naruto"
+  },
+  {
+   "format": "identify_from_description",
+   "difficulty": 1,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Un lycéen trouve un carnet qui tue toute personne dont le nom y est écrit. Quel est ce manga ?",
+     "explanation": "Light Yagami ramasse le carnet du shinigami Ryuk au début de Death Note.",
+     "labels": {
+      "a": "Death Note",
+      "b": "Monster",
+      "c": "Bleach",
+      "d": "Tokyo Ghoul"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "A student finds a notebook that kills anyone whose name is written in it. Which manga is this?",
+     "explanation": "Light Yagami picks up the notebook dropped by the shinigami Ryuk at the start of Death Note.",
+     "labels": {
+      "a": "Death Note",
+      "b": "Monster",
+      "c": "Bleach",
+      "d": "Tokyo Ghoul"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "death-note"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Dans Fullmetal Alchemist, quelle loi fonde l'alchimie ?",
+     "explanation": "Pour obtenir quelque chose, il faut céder une chose de même valeur.",
+     "labels": {
+      "a": "L'échange équivalent",
+      "b": "La conservation des âmes",
+      "c": "La triple alliance",
+      "d": "Le cercle parfait"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "In Fullmetal Alchemist, which law is alchemy based on?",
+     "explanation": "To obtain something, something of equal value must be given up.",
+     "labels": {
+      "a": "Equivalent exchange",
+      "b": "Conservation of souls",
+      "c": "The triple covenant",
+      "d": "The perfect circle"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "fullmetal-alchemist"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel type de Nen correspond à Gon Freecss ?",
+     "explanation": "Le test du verre d'eau révèle que Gon est du type renforcement, et Kirua du type transformation.",
+     "labels": {
+      "a": "Renforcement",
+      "b": "Transformation",
+      "c": "Émission",
+      "d": "Manipulation"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which Nen type does Gon Freecss belong to?",
+     "explanation": "The water divination test shows Gon is an Enhancer, while Killua is a Transmuter.",
+     "labels": {
+      "a": "Enhancement",
+      "b": "Transmutation",
+      "c": "Emission",
+      "d": "Manipulation"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "hunter-x-hunter"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Qu'avale Yuji Itadori au début de Jujutsu Kaisen ?",
+     "explanation": "En avalant le doigt, Yuji devient l'hôte de Ryomen Sukuna.",
+     "labels": {
+      "a": "Un doigt de Sukuna",
+      "b": "Un œil de fléau",
+      "c": "Une perle sacrée",
+      "d": "Un parchemin"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What does Yuji Itadori swallow at the start of Jujutsu Kaisen?",
+     "explanation": "By swallowing the finger, Yuji becomes the vessel of Ryomen Sukuna.",
+     "labels": {
+      "a": "One of Sukuna's fingers",
+      "b": "A curse's eye",
+      "c": "A sacred pearl",
+      "d": "A scroll"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "jujutsu-kaisen"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Dans L'Attaque des Titans, comment s'appelle le mur le plus à l'extérieur ?",
+     "explanation": "De l'extérieur vers l'intérieur : Maria, Rose, puis Sina.",
+     "labels": {
+      "a": "Maria",
+      "b": "Rose",
+      "c": "Sina",
+      "d": "Ymir"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "In Attack on Titan, what is the outermost wall called?",
+     "explanation": "From the outside in: Maria, Rose, then Sina.",
+     "labels": {
+      "a": "Maria",
+      "b": "Rose",
+      "c": "Sina",
+      "d": "Ymir"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "attack-on-titan"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "shonen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Comment s'appelle le zanpakuto d'Ichigo Kurosaki ?",
+     "explanation": "Senbonzakura appartient à Byakuya, Zabimaru à Renji et Hyorinmaru à Toshiro.",
+     "labels": {
+      "a": "Zangetsu",
+      "b": "Senbonzakura",
+      "c": "Zabimaru",
+      "d": "Hyorinmaru"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the name of Ichigo Kurosaki's zanpakuto?",
+     "explanation": "Senbonzakura belongs to Byakuya, Zabimaru to Renji and Hyorinmaru to Toshiro.",
+     "labels": {
+      "a": "Zangetsu",
+      "b": "Senbonzakura",
+      "c": "Zabimaru",
+      "d": "Hyorinmaru"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "bleach"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 1,
+   "category": "shonen",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Dans Dragon Ball, il faut réunir sept boules pour invoquer Shenron.",
+     "explanation": "Chaque boule porte de une à sept étoiles.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "In Dragon Ball, seven balls must be gathered to summon Shenron.",
+     "explanation": "Each ball bears one to seven stars.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "dragon-ball"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Dans Demon Slayer, Nezuko est la sœur aînée de Tanjiro.",
+     "explanation": "Tanjiro est l'aîné de la fratrie Kamado.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "In Demon Slayer, Nezuko is Tanjiro's older sister.",
+     "explanation": "Tanjiro is the eldest of the Kamado siblings.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "demon-slayer"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Izuku Midoriya est né avec l'Alter One For All.",
+     "explanation": "Il est né sans Alter : All Might lui a transmis le sien.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Izuku Midoriya was born with the One For All Quirk.",
+     "explanation": "He was born Quirkless: All Might passed the power on to him.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "my-hero-academia"
+  },
+  {
+   "format": "chronological_order",
+   "difficulty": 3,
+   "category": "shonen",
+   "solution": {
+    "order": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Classe ces mangas du plus ancien au plus récent (début de publication).",
+     "explanation": "Dragon Ball 1984, Slam Dunk 1990, One Piece 1997, Bleach 2001.",
+     "labels": {
+      "a": "Dragon Ball",
+      "b": "Slam Dunk",
+      "c": "One Piece",
+      "d": "Bleach"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Sort these manga from oldest to newest (start of publication).",
+     "explanation": "Dragon Ball 1984, Slam Dunk 1990, One Piece 1997, Bleach 2001.",
+     "labels": {
+      "a": "Dragon Ball",
+      "b": "Slam Dunk",
+      "c": "One Piece",
+      "d": "Bleach"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "complete_title",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {},
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Complète le titre : Fullmetal ...",
+     "explanation": "Le titre original est Hagane no Renkinjutsushi.",
+     "labels": {},
+     "hints": [],
+     "accepted": [
+      "Alchemist"
+     ]
+    },
+    "en": {
+     "prompt": "Complete the title: Fullmetal ...",
+     "explanation": "The original title is Hagane no Renkinjutsushi.",
+     "labels": {},
+     "hints": [],
+     "accepted": [
+      "Alchemist"
+     ]
+    }
+   },
+   "work": "fullmetal-alchemist"
+  },
+  {
+   "format": "complete_title",
+   "difficulty": 2,
+   "category": "shonen",
+   "solution": {},
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Complète le titre : Jujutsu ...",
+     "explanation": "Jujutsu Kaisen de Gege Akutami a commencé en 2018.",
+     "labels": {},
+     "hints": [],
+     "accepted": [
+      "Kaisen"
+     ]
+    },
+    "en": {
+     "prompt": "Complete the title: Jujutsu ...",
+     "explanation": "Jujutsu Kaisen by Gege Akutami began in 2018.",
+     "labels": {},
+     "hints": [],
+     "accepted": [
+      "Kaisen"
+     ]
+    }
+   },
+   "work": "jujutsu-kaisen"
+  },
+  {
+   "format": "identify_from_description",
+   "difficulty": 2,
+   "category": "seinen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Un neurochirurgien traque à travers l'Allemagne le tueur qu'il a sauvé enfant. Quel est ce manga ?",
+     "explanation": "Le docteur Kenzo Tenma poursuit Johan Liebert dans Monster.",
+     "labels": {
+      "a": "Monster",
+      "b": "Akira",
+      "c": "Tokyo Ghoul",
+      "d": "Vagabond"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "A neurosurgeon hunts across Germany for the killer he saved as a child. Which manga is this?",
+     "explanation": "Doctor Kenzo Tenma pursues Johan Liebert in Monster.",
+     "labels": {
+      "a": "Monster",
+      "b": "Akira",
+      "c": "Tokyo Ghoul",
+      "d": "Vagabond"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "monster"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "seinen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel est le nom de l'épée géante de Guts après l'Éclipse ?",
+     "explanation": "Forgée par Godo, elle avait été jugée trop lourde pour un humain.",
+     "labels": {
+      "a": "Dragon Slayer",
+      "b": "Zangetsu",
+      "c": "Excalibur",
+      "d": "Tessaiga"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the name of Guts's giant sword after the Eclipse?",
+     "explanation": "Forged by Godo, it was thought too heavy for any human to wield.",
+     "labels": {
+      "a": "Dragon Slayer",
+      "b": "Zangetsu",
+      "c": "Excalibur",
+      "d": "Tessaiga"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "berserk"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "seinen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "De quel personnage historique Vagabond raconte-t-il la vie ?",
+     "explanation": "Le manga s'inspire du roman Musashi d'Eiji Yoshikawa.",
+     "labels": {
+      "a": "Miyamoto Musashi",
+      "b": "Oda Nobunaga",
+      "c": "Hattori Hanzo",
+      "d": "Date Masamune"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which historical figure's life does Vagabond tell?",
+     "explanation": "The manga is based on the novel Musashi by Eiji Yoshikawa.",
+     "labels": {
+      "a": "Miyamoto Musashi",
+      "b": "Oda Nobunaga",
+      "c": "Hattori Hanzo",
+      "d": "Date Masamune"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "vagabond"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "seinen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Comment s'appelle le héros de Tokyo Ghoul ?",
+     "explanation": "Ken Kaneki devient mi-goule après une greffe d'organes.",
+     "labels": {
+      "a": "Ken Kaneki",
+      "b": "Touka Kirishima",
+      "c": "Shu Tsukiyama",
+      "d": "Koutarou Amon"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the name of the main character of Tokyo Ghoul?",
+     "explanation": "Ken Kaneki becomes half ghoul after an organ transplant.",
+     "labels": {
+      "a": "Ken Kaneki",
+      "b": "Touka Kirishima",
+      "c": "Shu Tsukiyama",
+      "d": "Koutarou Amon"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "tokyo-ghoul"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "seinen",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel est le nom du père de Thorfinn dans Vinland Saga ?",
+     "explanation": "Thors, surnommé le Troll de Jom, a quitté les Jomsvikings.",
+     "labels": {
+      "a": "Thors",
+      "b": "Askeladd",
+      "c": "Leif",
+      "d": "Thorkell"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the name of Thorfinn's father in Vinland Saga?",
+     "explanation": "Thors, known as the Troll of Jom, deserted the Jomsvikings.",
+     "labels": {
+      "a": "Thors",
+      "b": "Askeladd",
+      "c": "Leif",
+      "d": "Thorkell"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "vinland-saga"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 2,
+   "category": "seinen",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "L'action d'Akira se déroule à Neo-Tokyo.",
+     "explanation": "La ville a été reconstruite après la destruction de Tokyo.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Akira is set in Neo-Tokyo.",
+     "explanation": "The city was rebuilt after Tokyo was destroyed.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "akira"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 1,
+   "category": "seinen",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Saitama, héros de One Punch Man, a perdu ses cheveux en s'entraînant.",
+     "explanation": "Il attribue sa force à trois ans d'un entraînement quotidien.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Saitama, the hero of One Punch Man, lost his hair through training.",
+     "explanation": "He credits his strength to three years of daily training.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "one-punch-man"
+  },
+  {
+   "format": "progressive_hints",
+   "difficulty": 3,
+   "category": "seinen",
+   "solution": {},
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "De quel manga s'agit-il ?",
+     "explanation": "Berserk de Kentaro Miura a commencé en 1989.",
+     "labels": {},
+     "hints": [
+      "Univers de dark fantasy médiévale",
+      "Le héros porte une prothèse au bras gauche",
+      "Une troupe de mercenaires y porte le nom d'un faucon"
+     ],
+     "accepted": [
+      "Berserk"
+     ]
+    },
+    "en": {
+     "prompt": "Which manga is this?",
+     "explanation": "Berserk by Kentaro Miura began in 1989.",
+     "labels": {},
+     "hints": [
+      "A medieval dark fantasy world",
+      "The hero wears a prosthetic left arm",
+      "A mercenary band is named after a hawk"
+     ],
+     "accepted": [
+      "Berserk"
+     ]
+    }
+   },
+   "work": "berserk"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 1,
+   "category": "webtoon",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Comment s'appelle le héros de Solo Leveling ?",
+     "explanation": "Sung Jinwoo commence comme chasseur de rang E.",
+     "labels": {
+      "a": "Sung Jinwoo",
+      "b": "Baam",
+      "c": "Park Hyung Suk",
+      "d": "Jin Mori"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the name of the main character of Solo Leveling?",
+     "explanation": "Sung Jinwoo starts out as an E-rank hunter.",
+     "labels": {
+      "a": "Sung Jinwoo",
+      "b": "Baam",
+      "c": "Park Hyung Suk",
+      "d": "Jin Mori"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "solo-leveling"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "webtoon",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Pourquoi Baam entre-t-il dans la Tour ?",
+     "explanation": "Rachel est la seule personne qu'il connaissait avant d'entrer.",
+     "labels": {
+      "a": "Pour suivre Rachel",
+      "b": "Pour devenir roi",
+      "c": "Pour venger son père",
+      "d": "Pour s'enrichir"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Why does Baam enter the Tower?",
+     "explanation": "Rachel is the only person he knew before entering.",
+     "labels": {
+      "a": "To follow Rachel",
+      "b": "To become king",
+      "c": "To avenge his father",
+      "d": "To become rich"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "tower-of-god"
+  },
+  {
+   "format": "identify_from_description",
+   "difficulty": 2,
+   "category": "webtoon",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Un lycéen harcelé se réveille avec un second corps, grand et séduisant. Quel est ce webtoon ?",
+     "explanation": "Lookism parle de la discrimination par l'apparence.",
+     "labels": {
+      "a": "Lookism",
+      "b": "Noblesse",
+      "c": "Sweet Home",
+      "d": "Tower of God"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "A bullied student wakes up with a second body, tall and handsome. Which webtoon is this?",
+     "explanation": "Lookism is about discrimination based on appearance.",
+     "labels": {
+      "a": "Lookism",
+      "b": "Noblesse",
+      "c": "Sweet Home",
+      "d": "Tower of God"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "lookism"
+  },
+  {
+   "format": "identify_from_description",
+   "difficulty": 2,
+   "category": "webtoon",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel webtoon revisite le mythe d'Hadès et Perséphone ?",
+     "explanation": "Lore Olympus est l'œuvre de Rachel Smythe.",
+     "labels": {
+      "a": "Lore Olympus",
+      "b": "Noblesse",
+      "c": "The God of High School",
+      "d": "Lookism"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which webtoon retells the myth of Hades and Persephone?",
+     "explanation": "Lore Olympus was created by Rachel Smythe.",
+     "labels": {
+      "a": "Lore Olympus",
+      "b": "Noblesse",
+      "c": "The God of High School",
+      "d": "Lookism"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "lore-olympus"
+  },
+  {
+   "format": "identify_from_description",
+   "difficulty": 3,
+   "category": "webtoon",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Les habitants d'un immeuble affrontent des humains changés en monstres par leurs désirs. Quel est ce webtoon ?",
+     "explanation": "Sweet Home a été adapté en série par Netflix en 2020.",
+     "labels": {
+      "a": "Sweet Home",
+      "b": "Solo Leveling",
+      "c": "Lookism",
+      "d": "Tower of God"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Residents of an apartment block face humans turned into monsters by their desires. Which webtoon is this?",
+     "explanation": "Sweet Home was adapted into a Netflix series in 2020.",
+     "labels": {
+      "a": "Sweet Home",
+      "b": "Solo Leveling",
+      "c": "Lookism",
+      "d": "Tower of God"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "sweet-home"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "webtoon",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel art martial pratique Jin Mori dans The God of High School ?",
+     "explanation": "Son style, le Renewal Taekwondo, lui vient de son grand-père.",
+     "labels": {
+      "a": "Taekwondo",
+      "b": "Judo",
+      "c": "Karate",
+      "d": "Aikido"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which martial art does Jin Mori use in The God of High School?",
+     "explanation": "His style, Renewal Taekwondo, was taught to him by his grandfather.",
+     "labels": {
+      "a": "Taekwondo",
+      "b": "Judo",
+      "c": "Karate",
+      "d": "Aikido"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "god-of-high-school"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 1,
+   "category": "webtoon",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Solo Leveling est d'abord paru sous forme de roman.",
+     "explanation": "Le roman de Chugong a précédé le webtoon.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Solo Leveling was first published as a novel.",
+     "explanation": "Chugong's novel came before the webtoon.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "solo-leveling"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 2,
+   "category": "webtoon",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Un webtoon se lit en général en faisant défiler l'écran de haut en bas.",
+     "explanation": "Ce format vertical est pensé pour le téléphone.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "A webtoon is usually read by scrolling from top to bottom.",
+     "explanation": "The vertical format is designed for phones.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "true_false",
+   "difficulty": 3,
+   "category": "webtoon",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Le mot « manhua » désigne les bandes dessinées coréennes.",
+     "explanation": "Manhua désigne la bande dessinée chinoise, manhwa la coréenne.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "The word \"manhua\" refers to Korean comics.",
+     "explanation": "Manhua refers to Chinese comics, manhwa to Korean ones.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "chronological_order",
+   "difficulty": 4,
+   "category": "webtoon",
+   "solution": {
+    "order": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Classe ces webtoons du plus ancien au plus récent.",
+     "explanation": "Noblesse 2007, Tower of God 2010, Lookism 2014, Solo Leveling 2018.",
+     "labels": {
+      "a": "Noblesse",
+      "b": "Tower of God",
+      "c": "Lookism",
+      "d": "Solo Leveling"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Sort these webtoons from oldest to newest.",
+     "explanation": "Noblesse 2007, Tower of God 2010, Lookism 2014, Solo Leveling 2018.",
+     "labels": {
+      "a": "Noblesse",
+      "b": "Tower of God",
+      "c": "Lookism",
+      "d": "Solo Leveling"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "progressive_hints",
+   "difficulty": 3,
+   "category": "webtoon",
+   "solution": {},
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "De quelle œuvre s'agit-il ?",
+     "explanation": "Le Système permet à Sung Jinwoo de progresser sans limite.",
+     "labels": {},
+     "hints": [
+      "Des portails relient notre monde à des donjons",
+      "Le héros est d'abord le plus faible de sa profession",
+      "Il commande une armée d'ombres"
+     ],
+     "accepted": [
+      "Solo Leveling"
+     ]
+    },
+    "en": {
+     "prompt": "Which work is this?",
+     "explanation": "The System lets Sung Jinwoo level up without limit.",
+     "labels": {},
+     "hints": [
+      "Gates link our world to dungeons",
+      "The hero starts out as the weakest in his line of work",
+      "He commands an army of shadows"
+     ],
+     "accepted": [
+      "Solo Leveling"
+     ]
+    }
+   },
+   "work": "solo-leveling"
+  },
+  {
+   "format": "guess_character",
+   "difficulty": 1,
+   "category": "characters",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Je me bats avec trois sabres et je me perds tout le temps. Qui suis-je ?",
+     "explanation": "Zoro tient son troisième sabre entre les dents.",
+     "labels": {
+      "a": "Roronoa Zoro",
+      "b": "Sanji",
+      "c": "Trafalgar Law",
+      "d": "Dracule Mihawk"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "I fight with three swords and I always get lost. Who am I?",
+     "explanation": "Zoro holds his third sword between his teeth.",
+     "labels": {
+      "a": "Roronoa Zoro",
+      "b": "Sanji",
+      "c": "Trafalgar Law",
+      "d": "Dracule Mihawk"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "one-piece"
+  },
+  {
+   "format": "guess_character",
+   "difficulty": 1,
+   "category": "characters",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Je lis dans les pensées et j'adore les cacahuètes. Qui suis-je ?",
+     "explanation": "Anya est la seule à connaître le secret de chaque membre de la famille.",
+     "labels": {
+      "a": "Anya Forger",
+      "b": "Yor Forger",
+      "c": "Becky Blackbell",
+      "d": "Nezuko Kamado"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "I can read minds and I love peanuts. Who am I?",
+     "explanation": "Anya is the only one who knows every family member's secret.",
+     "labels": {
+      "a": "Anya Forger",
+      "b": "Yor Forger",
+      "c": "Becky Blackbell",
+      "d": "Nezuko Kamado"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "spy-x-family"
+  },
+  {
+   "format": "guess_character",
+   "difficulty": 2,
+   "category": "characters",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Je suis un détective accro au sucre qui s'assoit accroupi. Qui suis-je ?",
+     "explanation": "L affirme que s'asseoir autrement réduirait ses capacités de déduction.",
+     "labels": {
+      "a": "L",
+      "b": "Near",
+      "c": "Light Yagami",
+      "d": "Soichiro Yagami"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "I am a detective hooked on sweets who sits in a crouch. Who am I?",
+     "explanation": "L claims that sitting normally would lower his reasoning ability.",
+     "labels": {
+      "a": "L",
+      "b": "Near",
+      "c": "Light Yagami",
+      "d": "Soichiro Yagami"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "death-note"
+  },
+  {
+   "format": "character_identification",
+   "difficulty": 2,
+   "category": "characters",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel personnage de Jujutsu Kaisen maîtrise le Sans-limite et les Six Yeux ?",
+     "explanation": "Il est le premier depuis des siècles à réunir les deux.",
+     "labels": {
+      "a": "Satoru Gojo",
+      "b": "Suguru Geto",
+      "c": "Kento Nanami",
+      "d": "Megumi Fushiguro"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which Jujutsu Kaisen character wields Limitless and the Six Eyes?",
+     "explanation": "He is the first in centuries to possess both.",
+     "labels": {
+      "a": "Satoru Gojo",
+      "b": "Suguru Geto",
+      "c": "Kento Nanami",
+      "d": "Megumi Fushiguro"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "jujutsu-kaisen"
+  },
+  {
+   "format": "character_identification",
+   "difficulty": 2,
+   "category": "characters",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Comment s'appelle le chien démon lié à Denji ?",
+     "explanation": "Pochita devient le cœur de Denji au premier chapitre.",
+     "labels": {
+      "a": "Pochita",
+      "b": "Power",
+      "c": "Beam",
+      "d": "Kon"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the name of the devil dog bonded with Denji?",
+     "explanation": "Pochita becomes Denji's heart in the first chapter.",
+     "labels": {
+      "a": "Pochita",
+      "b": "Power",
+      "c": "Beam",
+      "d": "Kon"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "chainsaw-man"
+  },
+  {
+   "format": "character_identification",
+   "difficulty": 3,
+   "category": "characters",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quelle guerrière est l'identité secrète d'Ami Mizuno ?",
+     "explanation": "Rei est Sailor Mars, Makoto Sailor Jupiter et Minako Sailor Venus.",
+     "labels": {
+      "a": "Sailor Mercury",
+      "b": "Sailor Mars",
+      "c": "Sailor Jupiter",
+      "d": "Sailor Venus"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which guardian is Ami Mizuno's secret identity?",
+     "explanation": "Rei is Sailor Mars, Makoto is Sailor Jupiter and Minako is Sailor Venus.",
+     "labels": {
+      "a": "Sailor Mercury",
+      "b": "Sailor Mars",
+      "c": "Sailor Jupiter",
+      "d": "Sailor Venus"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "sailor-moon"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 2,
+   "category": "characters",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Dans Haikyu!!, Shoyo Hinata joue au basket-ball.",
+     "explanation": "Haikyu!! est un manga de volley-ball.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "In Haikyu!!, Shoyo Hinata plays basketball.",
+     "explanation": "Haikyu!! is a volleyball manga.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "haikyu"
+  },
+  {
+   "format": "match_character_series",
+   "difficulty": 2,
+   "category": "characters",
+   "solution": {
+    "pairs": {
+     "x0": "y0",
+     "x1": "y1",
+     "x2": "y2",
+     "x3": "y3"
+    }
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Associe chaque personnage à son œuvre.",
+     "explanation": "Quatre héros de quatre shonens majeurs.",
+     "labels": {
+      "x0": "Edward Elric",
+      "y0": "Fullmetal Alchemist",
+      "x1": "Eren Jäger",
+      "y1": "Attack on Titan",
+      "x2": "Hanamichi Sakuragi",
+      "y2": "Slam Dunk",
+      "x3": "Killua Zoldyck",
+      "y3": "Hunter x Hunter"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Match each character with their series.",
+     "explanation": "Four leads from four major shonen series.",
+     "labels": {
+      "x0": "Edward Elric",
+      "y0": "Fullmetal Alchemist",
+      "x1": "Eren Jäger",
+      "y1": "Attack on Titan",
+      "x2": "Hanamichi Sakuragi",
+      "y2": "Slam Dunk",
+      "x3": "Killua Zoldyck",
+      "y3": "Hunter x Hunter"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "match_ability_character",
+   "difficulty": 3,
+   "category": "characters",
+   "solution": {
+    "pairs": {
+     "x0": "y0",
+     "x1": "y1",
+     "x2": "y2",
+     "x3": "y3"
+    }
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Associe chaque technique à son personnage.",
+     "explanation": "Le Chidori a été enseigné à Sasuke par Kakashi.",
+     "labels": {
+      "x0": "Kamehameha",
+      "y0": "Son Goku",
+      "x1": "Getsuga Tensho",
+      "y1": "Ichigo Kurosaki",
+      "x2": "Chidori",
+      "y2": "Sasuke Uchiha",
+      "x3": "Gomu Gomu no Pistol",
+      "y3": "Monkey D. Luffy"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Match each technique with its character.",
+     "explanation": "Chidori was taught to Sasuke by Kakashi.",
+     "labels": {
+      "x0": "Kamehameha",
+      "y0": "Son Goku",
+      "x1": "Getsuga Tensho",
+      "y1": "Ichigo Kurosaki",
+      "x2": "Chidori",
+      "y2": "Sasuke Uchiha",
+      "x3": "Gomu Gomu no Pistol",
+      "y3": "Monkey D. Luffy"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "guess_author",
+   "difficulty": 1,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Qui est l'auteur de One Piece ?",
+     "explanation": "One Piece paraît depuis 1997.",
+     "labels": {
+      "a": "Eiichiro Oda",
+      "b": "Masashi Kishimoto",
+      "c": "Tite Kubo",
+      "d": "Akira Toriyama"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Who created One Piece?",
+     "explanation": "One Piece has been running since 1997.",
+     "labels": {
+      "a": "Eiichiro Oda",
+      "b": "Masashi Kishimoto",
+      "c": "Tite Kubo",
+      "d": "Akira Toriyama"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "one-piece"
+  },
+  {
+   "format": "guess_author",
+   "difficulty": 2,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Qui est l'autrice de Fullmetal Alchemist ?",
+     "explanation": "Hiromu Arakawa a aussi signé Silver Spoon.",
+     "labels": {
+      "a": "Hiromu Arakawa",
+      "b": "Rumiko Takahashi",
+      "c": "Naoko Takeuchi",
+      "d": "Koyoharu Gotouge"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Who created Fullmetal Alchemist?",
+     "explanation": "Hiromu Arakawa also created Silver Spoon.",
+     "labels": {
+      "a": "Hiromu Arakawa",
+      "b": "Rumiko Takahashi",
+      "c": "Naoko Takeuchi",
+      "d": "Koyoharu Gotouge"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "fullmetal-alchemist"
+  },
+  {
+   "format": "guess_author",
+   "difficulty": 2,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel est le nom de plume de l'auteur de Tower of God ?",
+     "explanation": "SIU signifie « Slave In Utero ».",
+     "labels": {
+      "a": "SIU",
+      "b": "DUBU",
+      "c": "ONE",
+      "d": "CLAMP"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "What is the pen name of the author of Tower of God?",
+     "explanation": "SIU stands for \"Slave In Utero\".",
+     "labels": {
+      "a": "SIU",
+      "b": "DUBU",
+      "c": "ONE",
+      "d": "CLAMP"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "tower-of-god"
+  },
+  {
+   "format": "guess_author",
+   "difficulty": 3,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel mangaka a signé Slam Dunk et Vagabond ?",
+     "explanation": "Il est aussi l'auteur de Real, sur le basket en fauteuil.",
+     "labels": {
+      "a": "Takehiko Inoue",
+      "b": "Naoki Urasawa",
+      "c": "Kentaro Miura",
+      "d": "Makoto Yukimura"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which mangaka created both Slam Dunk and Vagabond?",
+     "explanation": "He also created Real, about wheelchair basketball.",
+     "labels": {
+      "a": "Takehiko Inoue",
+      "b": "Naoki Urasawa",
+      "c": "Kentaro Miura",
+      "d": "Makoto Yukimura"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "vagabond"
+  },
+  {
+   "format": "guess_author",
+   "difficulty": 3,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Qui a créé Monster, 20th Century Boys et Pluto ?",
+     "explanation": "Pluto réinterprète un récit d'Astro Boy d'Osamu Tezuka.",
+     "labels": {
+      "a": "Naoki Urasawa",
+      "b": "Osamu Tezuka",
+      "c": "Katsuhiro Otomo",
+      "d": "Junji Ito"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Who created Monster, 20th Century Boys and Pluto?",
+     "explanation": "Pluto reimagines an Astro Boy story by Osamu Tezuka.",
+     "labels": {
+      "a": "Naoki Urasawa",
+      "b": "Osamu Tezuka",
+      "c": "Katsuhiro Otomo",
+      "d": "Junji Ito"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "monster"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel éditeur publie le Weekly Shonen Jump ?",
+     "explanation": "Kodansha publie le Weekly Shonen Magazine et Shogakukan le Weekly Shonen Sunday.",
+     "labels": {
+      "a": "Shueisha",
+      "b": "Kodansha",
+      "c": "Shogakukan",
+      "d": "Square Enix"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which publisher releases Weekly Shonen Jump?",
+     "explanation": "Kodansha publishes Weekly Shonen Magazine, and Shogakukan publishes Weekly Shonen Sunday.",
+     "labels": {
+      "a": "Shueisha",
+      "b": "Kodansha",
+      "c": "Shogakukan",
+      "d": "Square Enix"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "true_false",
+   "difficulty": 3,
+   "category": "creators",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Death Note a été écrit et dessiné par la même personne.",
+     "explanation": "Tsugumi Ohba signe le scénario, Takeshi Obata le dessin.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Death Note was written and drawn by the same person.",
+     "explanation": "Tsugumi Ohba wrote it and Takeshi Obata drew it.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "death-note"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 4,
+   "category": "creators",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "L'Attaque des Titans a été publié par Shueisha au Japon.",
+     "explanation": "Le manga est paru chez Kodansha, dans le Bessatsu Shonen Magazine.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Attack on Titan was published by Shueisha in Japan.",
+     "explanation": "It was published by Kodansha, in Bessatsu Shonen Magazine.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "attack-on-titan"
+  },
+  {
+   "format": "match_character_series",
+   "difficulty": 3,
+   "category": "creators",
+   "solution": {
+    "pairs": {
+     "x0": "y0",
+     "x1": "y1",
+     "x2": "y2",
+     "x3": "y3"
+    }
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Associe chaque auteur à son œuvre.",
+     "explanation": "Tous sont parus dans le Weekly Shonen Jump.",
+     "labels": {
+      "x0": "Yoshihiro Togashi",
+      "y0": "Hunter x Hunter",
+      "x1": "Tatsuki Fujimoto",
+      "y1": "Chainsaw Man",
+      "x2": "Kohei Horikoshi",
+      "y2": "My Hero Academia",
+      "x3": "Gege Akutami",
+      "y3": "Jujutsu Kaisen"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Match each creator with their work.",
+     "explanation": "All were serialised in Weekly Shonen Jump.",
+     "labels": {
+      "x0": "Yoshihiro Togashi",
+      "y0": "Hunter x Hunter",
+      "x1": "Tatsuki Fujimoto",
+      "y1": "Chainsaw Man",
+      "x2": "Kohei Horikoshi",
+      "y2": "My Hero Academia",
+      "x3": "Gege Akutami",
+      "y3": "Jujutsu Kaisen"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   }
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "anime",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel studio a animé Demon Slayer ?",
+     "explanation": "ufotable est aussi connu pour ses adaptations de Fate.",
+     "labels": {
+      "a": "ufotable",
+      "b": "MAPPA",
+      "c": "Bones",
+      "d": "Toei Animation"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which studio animated Demon Slayer?",
+     "explanation": "ufotable is also known for its Fate adaptations.",
+     "labels": {
+      "a": "ufotable",
+      "b": "MAPPA",
+      "c": "Bones",
+      "d": "Toei Animation"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "demon-slayer"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 2,
+   "category": "anime",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel studio a animé Jujutsu Kaisen ?",
+     "explanation": "MAPPA a également animé Chainsaw Man.",
+     "labels": {
+      "a": "MAPPA",
+      "b": "ufotable",
+      "c": "Madhouse",
+      "d": "Kyoto Animation"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which studio animated Jujutsu Kaisen?",
+     "explanation": "MAPPA also animated Chainsaw Man.",
+     "labels": {
+      "a": "MAPPA",
+      "b": "ufotable",
+      "c": "Madhouse",
+      "d": "Kyoto Animation"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "jujutsu-kaisen"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "anime",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel studio a animé My Hero Academia ?",
+     "explanation": "Bones a aussi produit Fullmetal Alchemist: Brotherhood.",
+     "labels": {
+      "a": "Bones",
+      "b": "A-1 Pictures",
+      "c": "Wit Studio",
+      "d": "Pierrot"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which studio animated My Hero Academia?",
+     "explanation": "Bones also produced Fullmetal Alchemist: Brotherhood.",
+     "labels": {
+      "a": "Bones",
+      "b": "A-1 Pictures",
+      "c": "Wit Studio",
+      "d": "Pierrot"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "my-hero-academia"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "anime",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel studio a adapté Solo Leveling en anime ?",
+     "explanation": "La première saison a été diffusée en janvier 2024.",
+     "labels": {
+      "a": "A-1 Pictures",
+      "b": "MAPPA",
+      "c": "ufotable",
+      "d": "Bones"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which studio adapted Solo Leveling into an anime?",
+     "explanation": "The first season premiered in January 2024.",
+     "labels": {
+      "a": "A-1 Pictures",
+      "b": "MAPPA",
+      "c": "ufotable",
+      "d": "Bones"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "solo-leveling"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 3,
+   "category": "anime",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel studio a animé les trois premières saisons de L'Attaque des Titans ?",
+     "explanation": "MAPPA a pris le relais pour la saison finale.",
+     "labels": {
+      "a": "Wit Studio",
+      "b": "MAPPA",
+      "c": "Madhouse",
+      "d": "Pierrot"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which studio animated the first three seasons of Attack on Titan?",
+     "explanation": "MAPPA took over for the final season.",
+     "labels": {
+      "a": "Wit Studio",
+      "b": "MAPPA",
+      "c": "Madhouse",
+      "d": "Pierrot"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "attack-on-titan"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 1,
+   "category": "anime",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "L'anime One Piece est produit par Toei Animation.",
+     "explanation": "Il est diffusé depuis octobre 1999.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "The One Piece anime is produced by Toei Animation.",
+     "explanation": "It has been airing since October 1999.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "one-piece"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 2,
+   "category": "anime",
+   "solution": {
+    "correct": "true"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Katsuhiro Otomo a lui-même réalisé le film Akira.",
+     "explanation": "Le film est sorti en 1988, avant la fin du manga.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Katsuhiro Otomo directed the Akira film himself.",
+     "explanation": "The film came out in 1988, before the manga ended.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "akira"
+  },
+  {
+   "format": "true_false",
+   "difficulty": 4,
+   "category": "anime",
+   "solution": {
+    "correct": "false"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "L'anime Naruto a été produit par le studio Madhouse.",
+     "explanation": "Il s'agit du studio Pierrot, comme pour Bleach.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "The Naruto anime was produced by Madhouse.",
+     "explanation": "It was Studio Pierrot, which also made Bleach.",
+     "labels": {},
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "naruto"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 5,
+   "category": "anime",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Quel studio a animé Death Note ?",
+     "explanation": "La série a été réalisée par Tetsuro Araki en 2006.",
+     "labels": {
+      "a": "Madhouse",
+      "b": "Production I.G",
+      "c": "Sunrise",
+      "d": "Gonzo"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Which studio animated Death Note?",
+     "explanation": "The series was directed by Tetsuro Araki in 2006.",
+     "labels": {
+      "a": "Madhouse",
+      "b": "Production I.G",
+      "c": "Sunrise",
+      "d": "Gonzo"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "death-note"
+  },
+  {
+   "format": "multiple_choice",
+   "difficulty": 4,
+   "category": "creators",
+   "solution": {
+    "correct": "a"
+   },
+   "media": [],
+   "tags": [],
+   "translations": {
+    "fr": {
+     "prompt": "Qui dessine Noblesse, écrit par Son Jeho ?",
+     "explanation": "Le duo a travaillé ensemble pendant toute la série.",
+     "labels": {
+      "a": "Lee Kwangsu",
+      "b": "Park Tae-joon",
+      "c": "Yongje Park",
+      "d": "DUBU"
+     },
+     "hints": [],
+     "accepted": []
+    },
+    "en": {
+     "prompt": "Who draws Noblesse, written by Son Jeho?",
+     "explanation": "The pair worked together for the whole series.",
+     "labels": {
+      "a": "Lee Kwangsu",
+      "b": "Park Tae-joon",
+      "c": "Yongje Park",
+      "d": "DUBU"
+     },
+     "hints": [],
+     "accepted": []
+    }
+   },
+   "work": "noblesse"
+  }
+ ]
+}

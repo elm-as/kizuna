@@ -1,0 +1,27 @@
+.local/
+*.log
+.env
+.env.*
+!.env.example
+/backend/bin/
+.DS_Store
+.idea/
+.vscode/
+# Android
+/android/.gradle/
+/android/**/build/
+/android/local.properties
+/android/.kotlin/
+*.apk
+*.aab
+*.jks
+*.keystore
+google-services.json
+# iOS
+/ios/.build/
+/ios/**/.build/
+/ios/*.xcodeproj
+/ios/DerivedData/
+xcuserdata/
+*.p8
+/infrastructure/backups/

@@ -1,0 +1,44 @@
+# Une instance complète sur un seul serveur. Copier .env.example vers .env, puis :
+#   docker compose -f infrastructure/docker-compose.yml up -d --build
+name: kizuna
+
+services:
+  api:
+    build: { context: .., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://kizuna:${POSTGRES_PASSWORD:?à renseigner}@db:5432/kizuna?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      KIZUNA_TRUST_PROXY: "true"
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Seul service exposé : il obtient et renouvelle le certificat HTTPS.
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { KIZUNA_DOMAIN: "${KIZUNA_DOMAIN:?à renseigner}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [api]
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: kizuna, POSTGRES_DB: kizuna, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U kizuna"], interval: 5s, retries: 10 }
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # Rien de durable ici : messages temps réel et compteurs de limitation.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+
+volumes: { db: {}, caddy: {} }
