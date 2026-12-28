@@ -2,3 +2,5 @@
 App/Info.plist
 .build/
 DerivedData/
+shots/
+*.log

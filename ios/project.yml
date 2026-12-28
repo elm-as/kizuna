@@ -40,7 +40,20 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         # Autorise seulement http://localhost en développement ; tout le reste exige HTTPS.
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+  KizunaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Kizuna }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.kizuna.uitests
+        GENERATE_INFOPLIST_FILE: true
 schemes:
+  # Parcours complet contre le vrai serveur : lancé par scripts/test-ios.sh.
+  Journey:
+    build: { targets: { Kizuna: all, KizunaUITests: [test] } }
+    test: { targets: [KizunaUITests] }
   Kizuna:
     build: { targets: { Kizuna: all } }
     test: { targets: [ { package: KizunaKit/NetworkingTests }, { package: KizunaKit/FeatureTests } ] }

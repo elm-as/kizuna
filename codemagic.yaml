@@ -4,7 +4,7 @@ workflows:
   ios:
     name: iOS
     instance_type: mac_mini_m2
-    max_build_duration: 30
+    max_build_duration: 40
     working_directory: ios
     environment:
       xcode: latest
@@ -19,6 +19,7 @@ workflows:
         includes:
           - ios/
           - codemagic.yaml
+          - scripts/test-ios.sh
     scripts:
       - name: Projet Xcode
         script: |
@@ -36,6 +37,13 @@ workflows:
           echo "===== Bilan (code $code) ====="
           grep -E "error:|Test Case .* failed|Executed [0-9]+ test|\*\* " xcodebuild.log | sort -u | head -150
           exit $code
+      - name: Parcours contre le vrai serveur
+        working_directory: .
+        script: |
+          brew list postgresql@17 >/dev/null 2>&1 || brew install -q postgresql@17
+          command -v go || brew install -q go
+          ./scripts/test-ios.sh
     artifacts:
+      - ios/shots/*.png
       - xcodebuild.log
       - ios/xcodebuild.log

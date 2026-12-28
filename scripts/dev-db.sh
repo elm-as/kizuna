@@ -15,13 +15,13 @@ case "${1:-start}" in
       "$PGBIN/pg_ctl" -D "$DATA" -o "-p $PGPORT -c listen_addresses=127.0.0.1 -c max_connections=200" -l "$ROOT/.local/pg.log" -w start >/dev/null
     "$PGBIN/psql" -h 127.0.0.1 -p "$PGPORT" -U kizuna -d postgres -tAc "select 1 from pg_database where datname='kizuna'" | grep -q 1 || \
       "$PGBIN/createdb" -h 127.0.0.1 -p "$PGPORT" -U kizuna kizuna
-    if ! redis-cli -p "$RPORT" ping >/dev/null 2>&1; then
+    if command -v redis-server >/dev/null && ! redis-cli -p "$RPORT" ping >/dev/null 2>&1; then
       (cd "$ROOT/.local" && nohup redis-server --port "$RPORT" --bind 127.0.0.1 --save "" --appendonly no >redis.log 2>&1 &)
     fi
     echo "postgres://kizuna@127.0.0.1:$PGPORT/kizuna  redis://127.0.0.1:$RPORT/0" ;;
   stop)
     "$PGBIN/pg_ctl" -D "$DATA" -m fast stop || true
-    redis-cli -p "$RPORT" shutdown nosave || true ;;
+    redis-cli -p "$RPORT" shutdown nosave 2>/dev/null || true ;;
   status)
     "$PGBIN/pg_ctl" -D "$DATA" status || true
     redis-cli -p "$RPORT" ping || true ;;
