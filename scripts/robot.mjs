@@ -1,8 +1,19 @@
-// Adversaire automatique pour les duels amicaux d'un essai local. Il répond au hasard.
+// Adversaire automatique pour les duels amicaux d'un essai local. Il vise 6 bonnes réponses sur 10,
+// grâce au contenu de départ du dépôt ; il répond au hasard aux questions qu'il ne connaît pas.
 // Usage : node scripts/robot.mjs [adresse] [nombre de duels, 0 = sans fin] [nom]
 import { randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
 const base = (process.argv[2] ?? "http://127.0.0.1:8090") + "/api/v1", limit = Number(process.argv[3] ?? 0);
 if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(base)) throw new Error("Le robot ne joue que sur un serveur local.");
+const known = new Map(JSON.parse(readFileSync(new URL("../backend/seed/content.json", import.meta.url), "utf8")).questions
+  .flatMap((q) => Object.values(q.translations).map((t) => [t.prompt, { label: t.labels?.[q.solution.correct], bool: q.solution.correct }])));
+function pick({ prompt, options }) {
+  const k = known.get(prompt);
+  // Vrai ou faux : toujours affichés dans cet ordre.
+  const good = k && (k.label ? options.find((o) => o.label === k.label) : k.bool === "true" ? options[0] : k.bool === "false" ? options[1] : undefined);
+  const others = options.filter((o) => o !== good);
+  return good && Math.random() < 0.6 ? good.id : others[Math.floor(Math.random() * others.length)].id;
+}
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const over = new Set(["FINISHED", "CANCELLED", "EXPIRED", "ABANDONED", "DISPUTED"]);
 
@@ -31,7 +42,7 @@ async function robot(name, kind) {
         if (d.state === "IN_PROGRESS" && c && !c.my_choice && answered !== d.round) {
           answered = d.round;
           await wait(Math.min(2000 + Math.random() * 5000, Math.max(0, c.remaining_ms - 1500)));
-          await call("POST", `/duels/${d.id}/answers`, { round: c.round, choice: c.options[Math.floor(Math.random() * c.options.length)].id }).catch((e) => console.log(name, e.message));
+          await call("POST", `/duels/${d.id}/answers`, { round: c.round, choice: pick(c) }).catch((e) => console.log(name, e.message));
         }
         await wait(700);
         d = await call("GET", `/duels/${d.id}`);
