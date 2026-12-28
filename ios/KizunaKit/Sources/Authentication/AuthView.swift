@@ -9,7 +9,11 @@ public final class AuthModel {
     private(set) var busy = false
     private(set) var error: Error?
     private(set) var notice: String?
-    var email = "", password = "", username = "", code = ""
+    // Une variable par ligne : @Observable refuse les déclarations groupées.
+    var email = ""
+    var password = ""
+    var username = ""
+    var code = ""
     private let service: AuthService
 
     public init(service: AuthService) { self.service = service }
