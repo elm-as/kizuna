@@ -34,10 +34,10 @@ if [ "$code" != 0 ]; then
   tail -25 journey-build.log | cut -c1-300
   exit "$code"
 fi
-TEST_RUNNER_KIZUNA_SHOTS="$ROOT/ios/shots" limit 480 xcodebuild test-without-building "${options[@]}" \
-  -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 > journey.log 2>&1 || code=$?
+TEST_RUNNER_KIZUNA_SHOTS="$ROOT/ios/shots" limit 900 xcodebuild test-without-building "${options[@]}" \
+  -test-timeouts-enabled YES -maximum-test-execution-time-allowance 720 > journey.log 2>&1 || code=$?
 echo "===== Bilan du parcours (code $code, ${SECONDS}s) ====="
-grep -E "error:|Introuvable|Test Case .* (passed|failed)|non écrite|\*\* " journey.log | sort -u | cut -c1-400 | head -40 || true
+grep -E "error:|Introuvable|Saisie |Test Case .* (passed|failed)|non écrite|\*\* " journey.log | sort -u | cut -c1-400 | head -40 || true
 if [ "$code" != 0 ]; then
   echo "--- fin du journal"; tail -45 journey.log | cut -c1-300
   echo "--- serveur"; tail -10 "$ROOT/.local/api.log" | cut -c1-250

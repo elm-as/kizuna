@@ -8,6 +8,9 @@ workflows:
     working_directory: ios
     environment:
       xcode: latest
+      vars:
+        HOMEBREW_NO_AUTO_UPDATE: "1"
+        HOMEBREW_NO_INSTALL_CLEANUP: "1"
     triggering:
       events: [push]
       branch_patterns:
@@ -44,7 +47,6 @@ workflows:
           command -v go || brew install -q go
           ./scripts/test-ios.sh
     artifacts:
-      - ios/shots/*.png
-      - ios/journey*.log
-      - xcodebuild.log
-      - ios/xcodebuild.log
+      # Chemins relatifs à working_directory (ios).
+      - shots/*.png
+      - "*.log"

@@ -37,15 +37,29 @@ final class JourneyTests: XCTestCase {
 
     private var level: XCUIElement { app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Niveau '")).firstMatch }
 
+    private var secret: XCUIElement { app.secureTextFields["Mot de passe"] }
+
     func testRegisterPlayAndComeBack() {
         continueAfterFailure = false
+        // Ce que voit une vraie personne au moment de choisir son mot de passe.
         launch()
+        type("a", in: secret, "champ mot de passe")
+        _ = app.staticTexts["___"].waitForExistence(timeout: 3)
+        shot("00-mot-de-passe-propose")
+        secret.typeText("bcdef")
+        print("Saisie avec suggestion : « \(secret.value ?? "") », 6 caractères attendus")
+        shot("00-mot-de-passe-suite")
+        app.terminate()
 
+        launch("-noPasswordSuggestion", "YES")
         let name = "Pomme\(Int.random(in: 100_000...999_999))"
         type("\(name)@example.test", in: app.textFields["Adresse e-mail"], "champ e-mail")
         shot("01-inscription")
         type(name, in: app.textFields["Pseudo"], "champ pseudo")
-        type("un secret assez long\n", in: app.secureTextFields["Mot de passe"], "champ mot de passe")
+        type("un secret assez long", in: secret, "champ mot de passe")
+        print("Saisie sans suggestion : « \(secret.value ?? "") », 20 caractères attendus")
+        shot("01-inscription-remplie")
+        secret.typeText("\n")
         expect(level, "accueil après inscription", timeout: 20)
         shot("02-accueil")
 

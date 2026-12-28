@@ -70,7 +70,7 @@ public struct AuthView: View {
             if model.step != .forgot {
                 VStack(alignment: .leading, spacing: 4) {
                     SecureField(L(model.step == .reset ? "new_password" : "password"), text: $model.password)
-                        .textContentType(model.step == .login ? .password : .newPassword).modifier(FieldStyle()).submitLabel(.go).onSubmit { submit() }
+                        .textContentType(passwordType).modifier(FieldStyle()).submitLabel(.go).onSubmit { submit() }
                     if model.step != .login { Text(L("password_help")).font(.footnote).foregroundStyle(Palette.muted) }
                 }
             }
@@ -88,6 +88,13 @@ public struct AuthView: View {
 
     private var action: String {
         switch model.step { case .login: "sign_in"; case .register: "create_account"; case .forgot: "send_code"; case .reset: "set_password" }
+    }
+    private var passwordType: UITextContentType {
+        #if DEBUG
+        // Les tests d'interface ne peuvent pas saisir de texte quand iOS propose un mot de passe fort.
+        if UserDefaults.standard.bool(forKey: "noPasswordSuggestion") { return .oneTimeCode }
+        #endif
+        return model.step == .login ? .password : .newPassword
     }
     private func submit() { Task { await model.submit() } }
 
