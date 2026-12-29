@@ -96,7 +96,7 @@ public struct ProfileView: View {
         Page {
             HStack(spacing: 16) {
                 Avatar(c.me.avatar, size: 112, lit: true)
-                VStack(alignment: .leading) { Text(c.me.username).font(.display(28)).accessibilityAddTraits(.isHeader); if !c.me.bio.isEmpty { Text(c.me.bio) } }
+                VStack(alignment: .leading) { Text(c.me.username).font(.display(28)).lineLimit(1).minimumScaleFactor(0.5).accessibilityAddTraits(.isHeader); if !c.me.bio.isEmpty { Text(c.me.bio) } }
             }
             if let e = model.error { Notice(errorText(e)) }
             HStack(alignment: .top) { Stat(L("level"), "\(c.progress.level)"); Stat("XP", "\(c.progress.xp)"); Stat(L("days_streak"), "\(c.progress.streak.current)") }

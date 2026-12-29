@@ -85,6 +85,15 @@ public struct InkButtonStyle: ButtonStyle {
             .contentShape(Rectangle())
     }
 }
+/// Case à toucher. Contrairement au style `.plain`, elle ne pâlit pas une fois désactivée : la réponse donnée doit rester lisible.
+public struct PanelButtonStyle: ButtonStyle {
+    public init() {}
+    public func makeBody(configuration: Configuration) -> some View { configuration.label.opacity(configuration.isPressed ? 0.75 : 1) }
+}
+public extension ButtonStyle where Self == PanelButtonStyle {
+    static var panel: PanelButtonStyle { PanelButtonStyle() }
+}
+
 public extension ButtonStyle where Self == InkButtonStyle {
     static var primary: InkButtonStyle { InkButtonStyle(.primary) }
     static var secondary: InkButtonStyle { InkButtonStyle(.secondary) }

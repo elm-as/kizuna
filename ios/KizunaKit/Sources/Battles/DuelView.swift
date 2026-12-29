@@ -129,7 +129,7 @@ public struct DuelView: View {
                         if !marks.isEmpty { Text(marks.joined(separator: "  ·  ")).font(.footnote) }
                     }
                 }
-                .buttonStyle(.plain).disabled(!open || mine != nil)
+                .buttonStyle(.panel).disabled(!open || mine != nil)
             }
             if !open { Text(r.explanation) }
         } else {

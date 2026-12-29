@@ -192,5 +192,5 @@ public struct HomeView: View {
             }
         }
     }
-    private func tappable<C: View>(_ action: @escaping () -> Void, @ViewBuilder _ label: () -> C) -> some View { Button(action: action, label: label).buttonStyle(.plain) }
+    private func tappable<C: View>(_ action: @escaping () -> Void, @ViewBuilder _ label: () -> C) -> some View { Button(action: action, label: label).buttonStyle(.panel) }
 }

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Fait = présent sur le serveur, Android et iOS (captures iOS de la nouvelle apparence à relire).
+Fait = présent sur le serveur, Android et iOS.
 
 | Phase | Fait | Reste |
 | --- | --- | --- |
