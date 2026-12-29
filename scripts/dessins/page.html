@@ -2,12 +2,23 @@
 <meta charset="utf-8">
 <body><script src="base.js"></script><script src="regard.js"></script><script src="perso.js"></script><script src="masques.js"></script><script src="scenes.js"></script>
 <script>
+// Rouge, vert et bleu seuls : l'icône iOS doit être un PNG sans transparence, ce que le canevas ne sait pas écrire.
+function pixels(image) {
+  const d = image.getContext("2d").getImageData(0, 0, image.width, image.height).data;
+  const rgb = new Uint8Array(image.width * image.height * 3);
+  for (let i = 0, k = 0; i < d.length; i += 4) { rgb[k++] = d[i]; rgb[k++] = d[i + 1]; rgb[k++] = d[i + 2]; }
+  let texte = "";
+  for (let i = 0; i < rgb.length; i += 30000) texte += btoa(String.fromCharCode(...rgb.subarray(i, i + 30000)));
+  return `data:image/rgb;base64,${texte}`;
+}
 // page.html?s=defi,duel : dessine les scènes demandées et les écrit en WebP (base64) dans la page.
 for (const nom of new URLSearchParams(location.search).get("s").split(",")) {
   const [largeur, hauteur, echelle, dessin, options] = SC[nom];
   const t = document.createElement("textarea");
   t.id = nom;
-  t.textContent = encrer(largeur, hauteur, echelle, dessin, options).toDataURL("image/webp", 0.82);
+  seed = 5; // chaque dessin repart du même hasard, quel que soit l'ordre
+  const image = encrer(largeur, hauteur, echelle, dessin, options);
+  t.textContent = options.brut ? pixels(image) : image.toDataURL("image/webp", 0.82);
   document.body.append(t);
 }
 </script>

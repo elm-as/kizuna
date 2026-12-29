@@ -32,3 +32,9 @@ Leçon retenue : le client signale désormais les pannes qu'il rattrape seul (`o
 **Livré.** Tous les écrans Android refaits en planche de manga (ADR 0006), avec 18 dessins, deux onomatopées et cinq icônes tracés par `scripts/dessins.py`. iOS garde l'ancienne apparence en attendant le même travail.
 
 **Relecture des captures.** Corrigés avant livraison : un cartouche posé sur l'œil du renard, un titre qui touchait les bords, une bulle anguleuse, un dessin trop agrandi sur tablette. `scripts/planche.sh` assemble les captures pour les relire d'un coup.
+
+## 29 décembre 2026 : iOS
+
+**Parcours complet.** Sur le simulateur de Codemagic, contre le vrai serveur : inscription, défi du jour jusqu'au résultat, onglets, session retrouvée au redémarrage, mode sombre, grand texte. Les captures ont été relues, sans défaut. Elles montrent l'ancienne apparence.
+
+**Écrit, à vérifier au prochain passage.** La planche de manga en SwiftUI, avec les mêmes dessins et une icône faite pour iOS. La barre d'onglets reste celle du système, avec nos icônes. Le parcours joue en plus un duel amical contre le robot, et un test vérifie que chaque dessin se charge.

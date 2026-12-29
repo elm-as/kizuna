@@ -10,9 +10,15 @@ export PGBIN="${PGBIN:-$(brew --prefix postgresql@17)/bin}" LC_ALL="${LC_ALL:-en
 export DATABASE_URL="postgres://kizuna@127.0.0.1:55432/kizuna"
 ./backend/bin/api seed
 ./backend/bin/api serve > .local/api.log 2>&1 &
-api=$!
-trap 'kill $api 2>/dev/null || true; ./scripts/dev-db.sh stop >/dev/null 2>&1 || true' EXIT
+api=$! robot=
+trap 'kill $api $robot 2>/dev/null || true; ./scripts/dev-db.sh stop >/dev/null 2>&1 || true' EXIT
 curl -s -o /dev/null --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8080/
+# Adversaire pour le duel du parcours. Sans Node, le duel est sauté et le reste est joué.
+if command -v node >/dev/null; then
+  node scripts/robot.mjs http://localhost:8080 1 > .local/robot.log 2>&1 &
+  robot=$!
+  export TEST_RUNNER_KIZUNA_ROBOT=1
+fi
 
 cd ios
 rm -rf shots && mkdir shots
@@ -41,6 +47,7 @@ grep -E "error:|Introuvable|Saisie |Test Case .* (passed|failed)|non écrite|\*\
 if [ "$code" != 0 ]; then
   echo "--- fin du journal"; tail -45 journey.log | cut -c1-300
   echo "--- serveur"; tail -10 "$ROOT/.local/api.log" | cut -c1-250
+  echo "--- robot"; tail -10 "$ROOT/.local/robot.log" 2>/dev/null | cut -c1-250 || true
   xcrun simctl io "$device" screenshot shots/simulateur-a-la-fin.png >/dev/null 2>&1 || true
 fi
 ls shots

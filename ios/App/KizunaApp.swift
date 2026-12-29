@@ -45,6 +45,8 @@ struct MainView: View {
     @State private var challenge: String?
     @State private var refresh = 0
 
+    private func tabLabel(_ key: String, _ icon: String) -> some View { Label { Text(L(key)) } icon: { tabIcon(icon) } }
+
     var body: some View {
         TabView(selection: $tab) {
             HomeView(
@@ -52,10 +54,10 @@ struct MainView: View {
                 onMode: { game = .mode($0.code, challenge: !$0.challenge.isEmpty) },
                 onResume: { game = .resume($0) }, onDuels: { tab = .duels }, onRanking: { tab = .ranking }
             )
-            .tabItem { Label(L("tab_home"), systemImage: "house") }.tag(Tab.home)
-            DuelView(service: api, challenge: $challenge).tabItem { Label(L("tab_duels"), systemImage: "figure.fencing") }.tag(Tab.duels)
-            RankingView(service: api).tabItem { Label(L("tab_ranking"), systemImage: "chart.bar") }.tag(Tab.ranking)
-            ProfileView(service: api, auth: api, theme: $theme) { challenge = $0; tab = .duels }.tabItem { Label(L("tab_profile"), systemImage: "person") }.tag(Tab.profile)
+            .tabItem { tabLabel("tab_home", "icone_accueil") }.tag(Tab.home)
+            DuelView(service: api, challenge: $challenge).tabItem { tabLabel("tab_duels", "icone_duels") }.tag(Tab.duels)
+            RankingView(service: api).tabItem { tabLabel("tab_ranking", "icone_classement") }.tag(Tab.ranking)
+            ProfileView(service: api, auth: api, theme: $theme) { challenge = $0; tab = .duels }.tabItem { tabLabel("tab_profile", "icone_profil") }.tag(Tab.profile)
         }
         .fullScreenCover(item: $game, onDismiss: { refresh += 1 }) { entry in QuizView(service: api, entry: entry) { game = nil } }
         .onChange(of: tab) { _, now in if now == .home { refresh += 1 } }

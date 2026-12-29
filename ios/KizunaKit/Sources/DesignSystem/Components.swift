@@ -25,43 +25,71 @@ private struct Screentone: View {
     }
 }
 
-/// Case : filet d'encre, papier uni, trame facultative.
+/// Case : filet d'encre tracé à la main, papier uni, trame facultative.
 public struct Panel<Content: View>: View {
-    let stock: Stock, tone: Bool, padding: CGFloat, content: Content
-    public init(_ stock: Stock = .plain, tone: Bool = false, padding: CGFloat = 16, @ViewBuilder content: () -> Content) {
-        self.stock = stock; self.tone = tone; self.padding = padding; self.content = content()
+    let stock: Stock, tone: Bool, slant: Slant, padding: CGFloat, top: CGFloat, content: Content
+    /// `top` : espace ajouté en haut, sous un bord penché.
+    public init(_ stock: Stock = .plain, tone: Bool = false, slant: Slant = Slant(), padding: CGFloat = 16, top: CGFloat = 0, @ViewBuilder content: () -> Content) {
+        self.stock = stock; self.tone = tone; self.slant = slant; self.padding = padding; self.top = top; self.content = content()
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 4) { content }
+            .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(padding)
+            .padding(padding).padding(.top, top)
             .foregroundStyle(stock.ink)
-            .background { ZStack { stock.paper; if tone { Screentone(color: stock.ink.opacity(0.16)) } } }
-            .overlay(Rectangle().strokeBorder(stock.ink, lineWidth: 2))
-            .contentShape(Rectangle())
+            .background { ZStack { stock.paper; if tone { Screentone(color: stock.ink.opacity(0.16)) } }.clipShape(slant) }
+            .inkFrame(Palette.ink, slant)
+            .contentShape(slant)
     }
 }
 
 public struct InkButtonStyle: ButtonStyle {
-    let primary: Bool
+    public enum Kind { case primary, secondary, onArt }
+    let kind: Kind
     @Environment(\.isEnabled) private var enabled
-    public init(primary: Bool) { self.primary = primary }
+    public init(_ kind: Kind) { self.kind = kind }
+
+    private var ink: Color {
+        switch kind {
+        case .onArt: .white
+        case .primary: enabled ? Palette.paper : Palette.muted
+        case .secondary: enabled ? Palette.ink : Palette.muted
+        }
+    }
+    private var paper: Color {
+        switch kind {
+        case .onArt: Palette.black
+        case .primary: enabled ? Palette.ink : Stock.quiet.paper
+        case .secondary: Palette.panel
+        }
+    }
+    private var frame: Color {
+        switch kind {
+        case .onArt: .white
+        case .primary: .clear
+        case .secondary: enabled ? Palette.ink : Palette.line
+        }
+    }
+
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.bold))
             .multilineTextAlignment(.center)
             .padding(.horizontal, 20).padding(.vertical, 14)
             .frame(maxWidth: .infinity, minHeight: 52)
-            .foregroundStyle(!enabled ? Palette.muted : primary ? Palette.onSpot : Palette.ink)
-            .background(primary ? (enabled ? Palette.spot : Palette.line) : Color.clear)
-            .overlay(Rectangle().strokeBorder(primary ? Color.clear : enabled ? Palette.ink : Palette.line, lineWidth: 2))
+            .foregroundStyle(ink)
+            .background(paper, in: RoundedRectangle(cornerRadius: kind == .primary ? 3 : 0))
+            .inkFrame(frame, width: kind == .onArt ? 3 : 2.5)
             .opacity(configuration.isPressed ? 0.75 : 1)
             .contentShape(Rectangle())
     }
 }
 public extension ButtonStyle where Self == InkButtonStyle {
-    static var primary: InkButtonStyle { InkButtonStyle(primary: true) }
-    static var secondary: InkButtonStyle { InkButtonStyle(primary: false) }
+    static var primary: InkButtonStyle { InkButtonStyle(.primary) }
+    static var secondary: InkButtonStyle { InkButtonStyle(.secondary) }
+    /// Posé sur un dessin : noir cerné de blanc, de jour comme de nuit.
+    static var onArt: InkButtonStyle { InkButtonStyle(.onArt) }
 }
 
 /// Colonne défilante centrée : le même écran reste lisible de l'iPhone à l'iPad.
@@ -106,21 +134,44 @@ public struct ErrorView: View {
 
 public struct Notice: View {
     let text: String, stock: Stock
-    public init(_ text: String, _ stock: Stock = .yellow) { self.text = text; self.stock = stock }
+    public init(_ text: String, _ stock: Stock = .quiet) { self.text = text; self.stock = stock }
     public var body: some View {
-        Text(text).font(.subheadline).foregroundStyle(stock.ink).padding(12).frame(maxWidth: .infinity, alignment: .leading).background(stock.paper)
+        Text(text).font(.subheadline).foregroundStyle(stock.ink).padding(12).frame(maxWidth: .infinity, alignment: .leading).background(stock.paper).inkFrame(stock.ink)
             .onAppear { AccessibilityNotification.Announcement(text).post() }
     }
 }
 
 public struct Meter: View {
     let fraction: Double, color: Color
-    public init(_ fraction: Double, color: Color = Palette.spot) { self.fraction = min(max(fraction, 0), 1); self.color = color }
+    public init(_ fraction: Double, color: Color = Palette.ink) { self.fraction = min(max(fraction, 0), 1); self.color = color }
     public var body: some View {
-        GeometryReader { g in
-            ZStack(alignment: .leading) { Palette.panel; color.frame(width: g.size.width * fraction) }
+        ZStack { Palette.panel; Filling(fraction: fraction).fill(color) }
+            .frame(height: 13).inkFrame().accessibilityHidden(true)
+    }
+}
+
+/// Remplissage au bout penché, comme un trait de vitesse.
+private struct Filling: Shape {
+    let fraction: Double
+    func path(in r: CGRect) -> Path {
+        let end = r.width * CGFloat(fraction)
+        guard end > 0 else { return Path() }
+        var p = Path()
+        p.addLines([r.origin, CGPoint(x: r.minX + end, y: r.minY), CGPoint(x: r.minX + (fraction >= 1 ? end : max(end - r.height * 0.7, 0)), y: r.maxY), CGPoint(x: r.minX, y: r.maxY)])
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// Grand décompte en secondes, pour l'entrée en duel.
+public struct Countdown: View {
+    @State private var end: ContinuousClock.Instant
+    public init(remaining: Int) { _end = State(initialValue: ContinuousClock.now + .milliseconds(remaining)) }
+    public var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+            let left = max(0, ContinuousClock.now.duration(to: end) / Duration.seconds(1))
+            Text("\(Int(left.rounded(.up)))").font(.display(56, relativeTo: .largeTitle))
         }
-        .frame(height: 10).overlay(Rectangle().strokeBorder(Palette.ink, lineWidth: 1.5)).accessibilityHidden(true)
     }
 }
 
@@ -161,49 +212,22 @@ public struct Stat: View {
 
 public let avatars = ["ronin", "kitsune", "oni", "tengu", "neko", "ryu", "karasu", "tanuki"]
 
-/// Masques dessinés en code : aucun fichier image, donc aucun droit d'auteur à gérer.
+/// Masques originaux, dessinés par scripts/dessins. `lit` met en couleur : soi-même, ou un vainqueur.
 public struct Avatar: View {
-    let index: Int, size: CGFloat
-    public init(_ key: String, size: CGFloat) { index = avatars.firstIndex(of: key) ?? 0; self.size = size }
-
-    private static let masks: [[CGFloat]] = [
-        [6, 12, 18, 12, 16, 21, 12, 23, 8, 21], [3, 2, 9, 8, 15, 8, 21, 2, 20, 14, 12, 23, 4, 14],
-        [5, 8, 4, 1, 9, 6, 15, 6, 20, 1, 19, 8, 20, 17, 15, 22, 9, 22, 4, 17], [5, 4, 19, 4, 20, 15, 12, 23, 4, 15],
-        [4, 3, 9, 7, 15, 7, 20, 3, 21, 15, 16, 21, 8, 21, 3, 15], [8, 7, 3, 1, 10, 4, 14, 4, 21, 1, 16, 7, 20, 12, 15, 22, 9, 22, 4, 12],
-        [4, 9, 8, 3, 16, 3, 20, 9, 17, 15, 12, 23, 7, 15], [4, 4, 8, 5, 16, 5, 20, 4, 21, 14, 15, 21, 9, 21, 3, 14],
-    ]
-    private static let eyes: [CGFloat] = [13.5, 11, 10, 9, 11.5, 10, 8, 11]
-    private static let marks: [[[CGFloat]]] = [
-        [], [[11, 20, 13, 20, 12, 22]], [[8, 17, 10, 17, 9, 21], [14, 17, 16, 17, 15, 21]], [[11, 11, 13, 11, 14, 21, 10, 21]],
-        [[11, 16, 13, 16, 12, 17.5]], [[10, 19, 14, 19, 12, 20.5]], [[9.5, 14, 14.5, 14, 12, 22]], [[5, 10, 11, 10, 9, 15], [19, 10, 13, 10, 15, 15]],
-    ]
-
+    let key: String, size: CGFloat, lit: Bool
+    public init(_ key: String, size: CGFloat, lit: Bool = false) { self.key = avatars.contains(key) ? key : avatars[0]; self.size = size; self.lit = lit }
     public var body: some View {
-        let stock = [Stock.sky, .yellow, .pink, .mint][index % 4]
-        Canvas { ctx, area in
-            let u = min(area.width, area.height) / 24
-            func poly(_ p: [CGFloat], _ color: Color) {
-                var path = Path()
-                path.move(to: CGPoint(x: p[0] * u, y: p[1] * u))
-                for k in stride(from: 2, to: p.count, by: 2) { path.addLine(to: CGPoint(x: p[k] * u, y: p[k + 1] * u)) }
-                path.closeSubpath()
-                ctx.fill(path, with: .color(color))
-            }
-            if index == 0 { poly([1, 11, 12, 3, 23, 11], stock.ink) }
-            poly(Self.masks[index], stock.ink)
-            let y = Self.eyes[index]
-            if index == 7 { Self.marks[7].forEach { poly($0, Palette.spot) } }
-            poly([7, y, 11, y + 1.6, 7.6, y + 2.6], stock.paper)
-            poly([17, y, 13, y + 1.6, 16.4, y + 2.6], stock.paper)
-            if index != 7 { Self.marks[index].forEach { poly($0, index == 2 ? stock.paper : Palette.spot) } }
+        ZStack {
+            lit ? Stock.win.paper : Color(red: 0.867, green: 0.863, blue: 0.886)
+            if let mask = Drawing.image("masque_" + key) { Image(uiImage: mask).resizable().scaledToFit() }
         }
-        .frame(width: size, height: size).background(stock.paper).overlay(Rectangle().strokeBorder(stock.ink, lineWidth: 2)).accessibilityHidden(true)
+        .frame(width: size, height: size).inkFrame(width: 2).accessibilityHidden(true)
     }
 }
 
 public struct FieldStyle: ViewModifier {
     public init() {}
     public func body(content: Content) -> some View {
-        content.padding(14).frame(minHeight: 52).background(Palette.panel).overlay(Rectangle().strokeBorder(Palette.ink, lineWidth: 2))
+        content.padding(14).frame(minHeight: 52).background(Palette.panel).inkFrame()
     }
 }

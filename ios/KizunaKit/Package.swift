@@ -14,7 +14,7 @@ let package = Package(
         .target(name: "DesignSystem", dependencies: ["Core"], resources: [.process("Resources")]),
     ] + features.map { .target(name: $0, dependencies: ["Core", "DesignSystem"]) } + [
         .testTarget(name: "NetworkingTests", dependencies: ["Networking"]),
-        .testTarget(name: "FeatureTests", dependencies: ["Quiz", "Battles"]),
+        .testTarget(name: "FeatureTests", dependencies: ["Quiz", "Battles", "DesignSystem"]),
     ],
     swiftLanguageModes: [.v5]
 )

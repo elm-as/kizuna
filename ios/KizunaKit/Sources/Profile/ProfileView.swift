@@ -95,10 +95,10 @@ public struct ProfileView: View {
     private func page(_ c: ProfileModel.Content) -> some View {
         Page {
             HStack(spacing: 16) {
-                Avatar(c.me.avatar, size: 88)
+                Avatar(c.me.avatar, size: 112, lit: true)
                 VStack(alignment: .leading) { Text(c.me.username).font(.display(28)).accessibilityAddTraits(.isHeader); if !c.me.bio.isEmpty { Text(c.me.bio) } }
             }
-            if let e = model.error { Notice(errorText(e), .pink) }
+            if let e = model.error { Notice(errorText(e)) }
             HStack(alignment: .top) { Stat(L("level"), "\(c.progress.level)"); Stat("XP", "\(c.progress.xp)"); Stat(L("days_streak"), "\(c.progress.streak.current)") }
             if !c.me.emailVerified { verify(c.me) }
             friends(c.people)
@@ -109,7 +109,7 @@ public struct ProfileView: View {
     }
 
     private func verify(_ me: Me) -> some View {
-        Panel(.yellow) {
+        Panel(tone: true) {
             Text(L("verify_title")).font(.title3.bold())
             Text(L("verify_body", me.email))
             TextField(L("code"), text: $code).textContentType(.oneTimeCode).textInputAutocapitalization(.characters).autocorrectionDisabled().modifier(FieldStyle())
@@ -149,10 +149,10 @@ public struct ProfileView: View {
     private func act(_ a: ProfileModel.Action, _ p: Person) { run { await model.social(a, p, query: query) } }
 
     private func achievement(_ a: Achievement) -> some View {
-        Panel(a.unlockedAt == nil ? .plain : .yellow, padding: 14) {
+        Panel(a.unlockedAt == nil ? .plain : .win, padding: 14) {
             HStack { Text(a.name).font(.headline); Spacer(); Text("\(a.xp) XP").font(.subheadline.bold()) }
             Text(a.description).font(.subheadline)
-            if a.unlockedAt == nil { Meter(Double(a.progress) / Double(max(a.threshold, 1)), color: Palette.ink); Text("\(a.progress) / \(a.threshold)").font(.footnote) }
+            if a.unlockedAt == nil { Meter(Double(a.progress) / Double(max(a.threshold, 1))); Text("\(a.progress) / \(a.threshold)").font(.footnote) }
         }
         .accessibilityElement(children: .combine)
     }
@@ -160,9 +160,9 @@ public struct ProfileView: View {
     @ViewBuilder private func settings(_ me: Me) -> some View {
         SectionTitle(L("settings"))
         Text(L("avatar")).font(.headline)
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 56), spacing: 10)], alignment: .leading, spacing: 10) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 10)], alignment: .leading, spacing: 10) {
             ForEach(avatars, id: \.self) { key in
-                Button { run { await model.update(ProfileChange(avatar: key)) } } label: { Avatar(key, size: 56).opacity(key == me.avatar ? 1 : 0.45) }
+                Button { run { await model.update(ProfileChange(avatar: key)) } } label: { Avatar(key, size: 72, lit: key == me.avatar).opacity(key == me.avatar ? 1 : 0.75) }
                     .buttonStyle(.plain).accessibilityLabel(L("avatar_n", key)).accessibilityAddTraits(key == me.avatar ? .isSelected : [])
             }
         }

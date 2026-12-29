@@ -41,13 +41,13 @@ public struct RankingView: View {
     private func row(_ r: LeaderboardRow) -> some View {
         HStack(spacing: 12) {
             Text("\(r.rank)").font(r.rank <= 3 ? .display(22, relativeTo: .title2) : .headline).frame(minWidth: 36, alignment: .leading)
-            Avatar(r.avatar, size: 40)
-            VStack(alignment: .leading) { Text(r.username).font(.headline); Text([L("level_n", r.level), r.country].compactMap { $0 }.joined(separator: ", ")).font(.footnote) }
+            Avatar(r.avatar, size: r.rank <= 3 ? 56 : 44, lit: r.rank == 1)
+            VStack(alignment: .leading) { Text(r.username).font(.headline); Text([L("level_n", r.level), r.country].compactMap { $0 }.joined(separator: ", ")).font(.footnote).foregroundStyle(r.isMe ? Stock.picked.ink : Palette.muted) }
             Spacer()
             Text("\(r.score)").font(.title3.bold())
         }
         .padding(.horizontal, 8).padding(.vertical, 10)
-        .foregroundStyle(r.isMe ? Stock.yellow.ink : Palette.ink).background(r.isMe ? Stock.yellow.paper : Color.clear)
+        .foregroundStyle(r.isMe ? Stock.picked.ink : Palette.ink).background(r.isMe ? Stock.picked.paper : Color.clear)
         .accessibilityElement(children: .combine)
     }
 }

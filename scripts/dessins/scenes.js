@@ -39,3 +39,5 @@ SC.icone_duels=[96,96,1,c=>{trait(c,[[10,8],[38,42],[70,72]],12);trait(c,[[86,8]
 SC.icone_classement=[96,96,1,c=>{for(const p of[[[7,52],[20,50],[33,52],[32,70],[34,89],[20,90],[7,88],[8,70]],[[37,14],[48,11],[61,14],[60,50],[61,89],[48,90],[36,89],[38,50]],[[65,36],[78,34],[90,37],[89,60],[90,88],[78,90],[65,89],[66,60]]]){closed(c,p,INK)}},{flou:1}];
 SC.icone_profil=[96,96,1,c=>{const m=[[12,8],[28,22],[48,25],[68,22],[84,8],[86,34],[78,58],[62,78],[48,90],[34,78],[18,58],[10,34]];closed(c,m,INK);c.globalCompositeOperation="destination-out";trait(c,[[24,42],[34,43],[43,52]],9);trait(c,[[72,42],[62,43],[53,52]],9);trait(c,[[42,72],[48,76],[54,72]],7);c.globalCompositeOperation="source-over"},{flou:1}];
 SC.icone_app=[432,432,1,c=>pose(c,renard2,42,48,.33,FEU),{couleur:1}];
+// iOS veut un carré plein, sans transparence, et arrondit lui-même les coins.
+SC.icone_ios=[1024,1024,1,c=>{c.fillStyle=SOLEIL;c.fillRect(0,0,1024,1024);pose(c,renard2,12,78,.96,FEU)},{fond:1,couleur:1,brut:1}];

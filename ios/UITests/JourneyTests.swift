@@ -85,6 +85,7 @@ final class JourneyTests: XCTestCase {
             app.tabBars.buttons[tab].tap()
             _ = app.staticTexts["___"].waitForExistence(timeout: 2) // laisse arriver les données
             shot(file)
+            if tab == "Duels", ProcessInfo.processInfo.environment["KIZUNA_ROBOT"] != nil { playDuel() }
         }
 
         // La session vient du trousseau : aucun écran de connexion au redémarrage.
@@ -96,6 +97,28 @@ final class JourneyTests: XCTestCase {
         launch("-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL")
         expect(level, "accueil en grand texte")
         shot("11-accueil-grand-texte")
+    }
+
+    /// Duel amical complet, en temps réel, contre scripts/robot.mjs.
+    private func playDuel() {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Duel amical'")).firstMatch.tap()
+        let rematch = app.buttons["Revanche"]
+        // Le face-à-face ne dure que trois secondes : le manquer n'est pas une erreur.
+        if app.staticTexts["Préparez-vous"].waitForExistence(timeout: 40) { shot("12-duel-face-a-face") }
+        for round in 1...7 where !rematch.exists {
+            expect(app.staticTexts["Manche \(round) sur 7"], "manche \(round)", timeout: 40)
+            let option = app.scrollViews.buttons.allElementsBoundByIndex.first { $0.label != "Déclarer forfait" }
+            if let option, option.isEnabled { option.tap() }
+            guard round == 1 else { continue }
+            shot("13-duel-reponse")
+            if app.buttons.matching(NSPredicate(format: "label CONTAINS 'Bonne réponse'")).firstMatch.waitForExistence(timeout: 14) { shot("14-duel-correction") }
+        }
+        expect(rematch, "fin du duel", timeout: 40)
+        _ = app.staticTexts["___"].waitForExistence(timeout: 1)
+        shot("15-duel-resultat")
+        app.buttons["Fermer"].tap()
+        _ = app.staticTexts["___"].waitForExistence(timeout: 2)
+        shot("16-duels-historique")
     }
 
     private func playDailyChallenge() {

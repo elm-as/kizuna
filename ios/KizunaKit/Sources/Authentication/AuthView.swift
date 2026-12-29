@@ -57,13 +57,16 @@ public struct AuthView: View {
 
     public var body: some View {
         Page(maxWidth: 460) {
-            Panel(.yellow, tone: true, padding: 20) {
-                Text(verbatim: "絆").font(.display(56, relativeTo: .largeTitle)).accessibilityHidden(true)
-                Text(verbatim: "Kizuna").font(.display(40, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
-                Text(L("tagline"))
+            ArtPanel("couverture", minHeight: 360, slant: Slant(bottomRight: 30), crop: UnitPoint(x: 0.5, y: 0.45), framed: false) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Shout("Kizuna").slam(from: 1.6).accessibilityAddTraits(.isHeader)
+                    Caption(L("tagline"), font: .body).padding(.leading, 6)
+                }
+                .padding(EdgeInsets(top: 200, leading: 14, bottom: 24, trailing: 40)).pinned(.bottomLeading)
             }
-            if let n = model.notice { Notice(n, .mint) }
-            if let e = model.error { Notice(errorText(e), .pink) }
+            .bleed().padding(.top, -20)
+            if let n = model.notice { Notice(n) }
+            if let e = model.error { Notice(errorText(e)) }
             field(L("email"), text: $model.email, type: .emailAddress).keyboardType(.emailAddress)
             if model.step == .reset { field(L("code"), text: $model.code, type: .oneTimeCode) }
             if model.step == .register { field(L("username"), text: $model.username, type: .username, help: L("username_help")) }

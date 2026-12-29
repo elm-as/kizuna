@@ -17,27 +17,30 @@ private extension Color {
     }
 }
 
-/// Une encre indigo et une feuille de couleur par activité, comme les magazines de prépublication.
-/// La nuit, l'encre devient le fond et le papier la lumière.
+/// Une planche de manga : encre noire, papier blanc, gris de trame. La couleur est une récompense,
+/// elle n'apparaît que sur une bonne réponse, une victoire ou un succès débloqué.
+/// La nuit, la page devient noire et les dessins gardent leur papier.
 public struct Stock: Sendable {
     public let paper, ink: Color
-    public static let pink = Stock(paper: Color(light: 0xFFC9D2, dark: 0x4A1E3A), ink: Color(light: 0x1B1F4B, dark: 0xFFC9D2))
-    public static let mint = Stock(paper: Color(light: 0xBFE6CF, dark: 0x16404A), ink: Color(light: 0x1B1F4B, dark: 0xBFE6CF))
-    public static let sky = Stock(paper: Color(light: 0xBFD9F5, dark: 0x1F3A70), ink: Color(light: 0x1B1F4B, dark: 0xBFD9F5))
-    public static let yellow = Stock(paper: Color(light: 0xFFE27A, dark: 0x4A3F1E), ink: Color(light: 0x1B1F4B, dark: 0xFFE27A))
     public static let plain = Stock(paper: Palette.panel, ink: Palette.ink)
+    /// Gris de trame, pour les messages et les choix appariés.
+    public static let quiet = Stock(paper: Color(light: 0xE7E6EA, dark: 0x2B2932), ink: Palette.ink)
+    /// Négatif : l'élément choisi.
     public static let picked = Stock(paper: Palette.ink, ink: Palette.paper)
+    /// Jaune soleil : ce qui est juste ou gagné.
+    public static let win = Stock(paper: Color(light: 0xFFC914, dark: 0xFFC914), ink: Palette.black)
 }
 
 public enum Palette {
-    public static let ink = Color(light: 0x1B1F4B, dark: 0xE8EBF7)
-    public static let paper = Color(light: 0xE9ECEE, dark: 0x0F1130)
-    public static let panel = Color(light: 0xFAFBFB, dark: 0x181B42)
-    public static let muted = Color(light: 0x555B80, dark: 0xA4AAD0)
-    public static let line = Color(light: 0xC3C9D6, dark: 0x343A70)
-    public static let spot = Color(light: 0xD1123F, dark: 0xFF6F8B)
-    public static let onSpot = Color(light: 0xFFFFFF, dark: 0x2B0510)
-    public static let right = Color(light: 0x0D6B4F, dark: 0x7FD9B4)
+    /// Encre des dessins et des cartouches, identique le jour et la nuit.
+    public static let black = Color(light: 0x0B0A0D, dark: 0x0B0A0D)
+    public static let ink = Color(light: 0x0B0A0D, dark: 0xF5F4F7)
+    public static let paper = Color(light: 0xFFFFFF, dark: 0x0B0A0D)
+    public static let panel = Color(light: 0xFFFFFF, dark: 0x17161B)
+    public static let muted = Color(light: 0x5B5A63, dark: 0xADABB6)
+    public static let line = Color(light: 0xC6C5CC, dark: 0x46444F)
+    /// Rouge corail : temps presque écoulé, série de bonnes réponses.
+    public static let spot = Color(light: 0xCF1238, dark: 0xFF7088)
     public static let wrong = Color(light: 0xB5102F, dark: 0xFF8E9E)
 }
 
