@@ -74,6 +74,9 @@ final class JourneyTests: XCTestCase {
         expect(level, "accueil après inscription", timeout: 20)
         shot("02-accueil")
 
+        // La fenêtre s'ouvre à un moment variable : on l'attend ici, avant qu'elle ne couvre un bouton utile.
+        _ = app.buttons["Not Now"].waitForExistence(timeout: 8)
+        closePasswordPrompt(over: app.buttons["Jouer"])
         app.buttons["Jouer"].tap()
         playDailyChallenge()
         app.buttons["Retour à l'accueil"].tap()
@@ -85,7 +88,6 @@ final class JourneyTests: XCTestCase {
             app.tabBars.buttons[tab].tap()
             _ = app.staticTexts["___"].waitForExistence(timeout: 2) // laisse arriver les données
             shot(file)
-            if tab == "Duels", ProcessInfo.processInfo.environment["KIZUNA_ROBOT"] != nil { playDuel() }
         }
 
         // La session vient du trousseau : aucun écran de connexion au redémarrage.
@@ -97,11 +99,21 @@ final class JourneyTests: XCTestCase {
         launch("-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL")
         expect(level, "accueil en grand texte")
         shot("11-accueil-grand-texte")
+
+        // En dernier : si le duel échoue, toutes les autres captures existent déjà.
+        guard ProcessInfo.processInfo.environment["KIZUNA_ROBOT"] != nil else { return }
+        app.terminate()
+        launch()
+        expect(app.tabBars.buttons["Duels"], "onglet Duels avant le duel")
+        app.tabBars.buttons["Duels"].tap()
+        playDuel()
     }
 
     /// Duel amical complet, en temps réel, contre scripts/robot.mjs.
     private func playDuel() {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Duel amical'")).firstMatch.tap()
+        let casual = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Duel amical'")).firstMatch
+        expect(casual, "bouton Duel amical")
+        casual.tap()
         let rematch = app.buttons["Revanche"]
         // Le face-à-face ne dure que trois secondes : le manquer n'est pas une erreur.
         if app.staticTexts["Préparez-vous"].waitForExistence(timeout: 40) { shot("12-duel-face-a-face") }

@@ -57,12 +57,12 @@ public struct AuthView: View {
 
     public var body: some View {
         Page(maxWidth: 460) {
-            ArtPanel("couverture", minHeight: 360, slant: Slant(bottomRight: 30), crop: UnitPoint(x: 0.5, y: 0.45), framed: false) {
+            ArtPanel("couverture", minHeight: 420, slant: Slant(bottomRight: 30), crop: UnitPoint(x: 0.5, y: 0.45), framed: false) {
                 VStack(alignment: .leading, spacing: 0) {
                     Shout("Kizuna").slam(from: 1.6).accessibilityAddTraits(.isHeader)
                     Caption(L("tagline"), font: .body).padding(.leading, 6)
                 }
-                .padding(EdgeInsets(top: 200, leading: 14, bottom: 24, trailing: 40)).pinned(.bottomLeading)
+                .padding(EdgeInsets(top: 260, leading: 14, bottom: 24, trailing: 40)).pinned(.bottomLeading)
             }
             .bleed().padding(.top, -20)
             if let n = model.notice { Notice(n) }
@@ -87,6 +87,8 @@ public struct AuthView: View {
                 }
             }
         }
+        // Le dessin monte jusqu'en haut de l'écran, sous l'heure.
+        .ignoresSafeArea(.container, edges: .top)
     }
 
     private var action: String {

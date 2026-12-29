@@ -183,12 +183,16 @@ public struct Shout: View {
             // SwiftUI ne sait pas cerner un texte : le contour est fait de copies décalées en cercle.
             ForEach(0..<20, id: \.self) { k in
                 let angle = Double(k) / 20 * 2 * Double.pi
-                line(Palette.black).offset(x: CGFloat(cos(angle)) * edge, y: CGFloat(sin(angle)) * edge).accessibilityHidden(true)
+                line(Palette.black).offset(x: CGFloat(cos(angle)) * edge, y: CGFloat(sin(angle)) * edge)
             }
             line(Color.white)
         }
         .padding(edge)
+        // Une seule image, tournée ensuite : tournées une à une, les copies superposées donnent un bord en escalier.
+        .drawingGroup()
         .rotationEffect(.degrees(tilt))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
     }
 
     private func line(_ color: Color) -> some View {
